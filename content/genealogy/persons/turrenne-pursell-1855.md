@@ -25,10 +25,3 @@ facts:
     place: Auburn Cemetery, Auburn, Placer, California, USA
     sources: [scan26082602 p. 3, scan26082601 p. 11]
 ---
-Turrenne was the second of nine children of James Pursell and Rachel Coshow. As a child she made two trips to Iowa with her parents [@scan26082601 p. 9].
-
-Her father took a claim near the Big Stump area, and the Pursells and the Gamlin brothers visited back and forth. That is how she and Thomas Gamlin came to know each other [@scan26082701 p. 1].
-
-In 1878, after a very dry year in the San Joaquin Valley, Turrenne, Thomas and their four children joined her father's family on a trip to Oregon under the slogan "Oregon or Bust". It rained so much that they came home by wagon the next year [@scan26082601 p. 10].
-
-Her name is spelled several ways in the papers, including Turrenne and Turenne. A family tree quilt made in 1941 gives her middle name as Leilia [@scan26083001 upper right].

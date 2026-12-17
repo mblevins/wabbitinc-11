@@ -8,17 +8,8 @@ layout: layouts/base.njk
 {%- if person.nickname or person.aka.length %}<br>Also known as {% if person.nickname %}“{{ person.nickname }}”{% if person.aka.length %}, {% endif %}{% endif %}
 {%- for a in person.aka %}{{ a.plain }}{{ cites(a.numbers) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
 
-{{ content | safe }}
-
 {% include "genealogy/family.njk" %}
 {% include "genealogy/facts.njk" %}
-
-{%- if person.notes.length %}
-<h2>Research notes</h2>
-{%- for n in person.notes %}
-<p>{{ n }}</p>
-{%- endfor %}
-{%- endif %}
 
 {% set sourceList = person.sources %}
 {% include "genealogy/sources.njk" %}

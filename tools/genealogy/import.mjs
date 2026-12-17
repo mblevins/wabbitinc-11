@@ -43,7 +43,6 @@ const real = (id) => duplicates[id] ?? id;
 const birthYear = (r) => yearOf(one(one(r, "BIRT"), "DATE")?.value);
 const living = (r) => !one(r, "DEAT") && (!birthYear(r) || new Date().getFullYear() - birthYear(r) < 110);
 const livingNames = [...recs.values()].filter((r) => r.tag === "INDI" && living(r)).map((r) => plainName(one(r, "NAME")?.value)).filter((n) => /\s/.test(n));
-const givenNames = [...new Set(livingNames.flatMap((n) => n.split(" ").slice(0, 1)))];
 
 // ---------- Current site files ----------
 const site = load({ root });
@@ -177,20 +176,18 @@ stop();
 
 // ---------- _data/ancestry.json ----------
 const sourceIds = (n) => [...new Set(citesIn(n).filter((c) => !skip(c)).map((c) => fileFor.get(`${c.collection}:${c.record}`)).filter(Boolean))];
-const mentionsLiving = (t) => givenNames.some((g) => new RegExp(`\\b${g}\\b`, "i").test(t)) || /\bMike\b/.test(t);
-const fact = (n, notes) => {
+const fact = (n) => {
 	const date = normDate(one(n, "DATE")?.value);
 	if (date && !validDate(date)) report.push(`Unusual date on Ancestry: "${one(n, "DATE").value}"`);
-	return { tag: n.tag, title: one(n, "TYPE")?.value, date, place: cleanPlace(one(n, "PLAC")?.value), notes: notes ? all(n, "NOTE").map(text).filter((t) => !mentionsLiving(t)) : [], cites: sourceIds(n).map((id) => ({ id, page: "" })) };
+	return { tag: n.tag, title: one(n, "TYPE")?.value, date, place: cleanPlace(one(n, "PLAC")?.value), cites: sourceIds(n).map((id) => ({ id, page: "" })) };
 };
 const people = {}, families = [];
 const addPerson = (id) => {
 	if (!id || people[id]) return;
-	const r = recs.get(id), page = anchors.get(id), notes = page && page.data.ancestry_notes !== false;
+	const r = recs.get(id), page = anchors.get(id);
 	const tags = page ? ["BIRT", "BAPM", "DEAT", "BURI", "RESI", "EVEN"] : ["BIRT", "DEAT"];
-	people[id] = { name: one(r, "NAME")?.value, sex: one(r, "SEX")?.value, facts: r.kids.filter((k) => tags.includes(k.tag)).map((k) => fact(k, notes)) };
-	if (!page) { people[id].facts = tags.map((t) => people[id].facts.find((f) => f.tag === t)).filter(Boolean).map((f) => ({ ...f, cites: [], notes: [] })); return; }
-	people[id].notes = notes ? all(r, "NOTE").map(text).filter((t) => !mentionsLiving(t)) : [];
+	people[id] = { name: one(r, "NAME")?.value, sex: one(r, "SEX")?.value, facts: r.kids.filter((k) => tags.includes(k.tag)).map((k) => fact(k)) };
+	if (!page) { people[id].facts = tags.map((t) => people[id].facts.find((f) => f.tag === t)).filter(Boolean).map((f) => ({ ...f, cites: [] })); return; }
 	people[id].sources = sourceIds(r);
 	people[id].otherTrees = citesIn(r).some((c) => c.collection === "1030");
 };
@@ -202,7 +199,7 @@ for (const f of FAMS) {
 	const husband = safe(f.husband), wife = safe(f.wife), parentsOnly = !anchors.has(f.husband) && !anchors.has(f.wife);
 	const children = f.children.filter(safe).filter((c) => !parentsOnly || anchors.has(c));
 	[husband, wife, ...children].forEach(addPerson);
-	families.push({ husband, wife, children, facts: parentsOnly ? [] : all(f.node, "MARR").map((m) => fact(m, true)) });
+	families.push({ husband, wife, children, facts: parentsOnly ? [] : all(f.node, "MARR").map((m) => fact(m)) });
 }
 // What Ancestry says about each record now, to spot later changes
 const records = {};
@@ -242,7 +239,6 @@ function gedcom(combined) {
 		if (f.date || f.place || f.tag === "EVEN" || f.tag === "RESI") put(1, f.tag); else put(1, f.tag, "Y");
 		if (f.title) put(2, "TYPE", f.title); if (f.date) put(2, "DATE", validDate(f.date) ? f.date : `(${f.date})`); if (f.place) put(2, "PLAC", f.place);
 		for (const o of f.otherPlaces ?? []) put(2, "NOTE", `Place also given as ${o.place} (${o.cites.map((c) => model.sources[c.id].title + (c.page ? `, ${c.page}` : "")).join("; ")})`);
-		for (const n of f.notes ?? []) put(2, "NOTE", n);
 		f.cites.forEach((c) => cite(2, c, q));
 	};
 	const fams = model.families.filter((f) => combined || f.localFacts.length || f.children.some((c) => model.people[c]?.data.parents))
@@ -259,8 +255,7 @@ function gedcom(combined) {
 		const facts = p ? (combined ? p.facts : mergeFacts(p.localFacts)) : combined ? ancestry.people[k]?.facts ?? [] : [];
 		[...facts].sort((a, b) => order.indexOf(a.tag) - order.indexOf(b.tag)).forEach((f) => writeFact(f, p?.questioned));
 		if (p) {
-			if (p.body) put(1, "NOTE", p.body.replace(/\[@(\S+?)(?:\s+([^\]]*))?\]/g, (_, s, g) => `(${model.sources[s].title}${g ? `, ${g}` : ""})`));
-			if (combined) { p.notes.forEach((n) => put(1, "NOTE", n)); p.extraCites.forEach((c) => cite(1, c, p.questioned)); }
+			if (combined) p.extraCites.forEach((c) => cite(1, c, p.questioned));
 			if (p.ancestryId) { put(1, "REFN", p.ancestryId.replace(/@/g, "")); put(2, "TYPE", "Ancestry person ID"); }
 		}
 		for (const f of fams) { if (f.husband === k || f.wife === k) put(1, "FAMS", f.id); if (f.children.includes(k)) put(1, "FAMC", f.id); }

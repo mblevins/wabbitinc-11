@@ -58,10 +58,3 @@ marriages:
     date: 23 DEC 1872
     sources: [scan26082601 p. 9]
 ---
-Thomas was born in Quebec, where the family name was Gamelin. After they moved to Vermont, his teacher wrote the name the way the other children said it, and it stayed Gamlin [@scan26082602 p. 1].
-
-His father and his older brother Israel fought together in the Civil War. Thomas stayed home to look after his mother and the younger children [@scan26082602 p. 1–2].
-
-In 1869 he followed Israel to California, traveling by train to Sacramento and then by stagecoach to Kingston [@scan26082602 p. 2]. The brothers worked at the Thomas sawmill and lived for a time inside the Fallen Monarch, a hollow log among the giant sequoias. They hewed the logs for what is now called the Gamlin Cabin, near the General Grant Tree [@scan26082701 p. 1].
-
-He married Turrenne Pursell in December 1872, and they had 14 children [@scan26082602 p. 3]. When the cabin was restored about sixty years after it was built, Thomas came up and found the exact spot where it had stood [@scan26082701 p. 2].

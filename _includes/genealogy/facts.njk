@@ -11,9 +11,6 @@
 				{%- for o in row.main.otherPlaces %}
 				<p class="aside">Place also given as {{ o.place }}{{ cites(o.numbers) }}</p>
 				{%- endfor %}
-				{%- for n in row.main.notes %}
-				<p class="aside">Note: {{ n }}</p>
-				{%- endfor %}
 				{%- for f in row.others %}
 				<p class="aside">Also recorded as {{ whenWhere(f) }}</p>
 				{%- endfor %}

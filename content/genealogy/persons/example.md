@@ -1,6 +1,6 @@
 ---
 # EXAMPLE PERSON. To add someone, copy this file and name it firstname-surname-birthyear.md
-# Then delete what you don't need. Only `name`, `sex` and one fact are really required.
+# Then delete what you don't need. Everything goes in this header: text below it isn't shown. Only `name`, `sex` and one fact are really required.
 
 draft: true                     # Keeps this off the live site. Delete this line in your copy.
 
@@ -36,7 +36,6 @@ facts:
     title: Opened a general store
     date: 1878
     place: Riverton, California, USA
-    note: The building is still standing.
     sources: [example-scan p. 2]
   - type: event
     title: Moved to the coast
@@ -57,9 +56,4 @@ marriages:
 questioned_sources:
   - source: example-record
     reason: The age is a year off.
-
-# ancestry_notes: false         # Hides this person's notes from the Ancestry tree.
 ---
-Write the story here, in ordinary Markdown. Put the source in square brackets after an @, and it becomes a numbered link [@example-scan p. 1].
-
-Jane ran a general store in Riverton for twelve years [@example-scan p. 2]. The census lists her there in 1880 [@example-record].

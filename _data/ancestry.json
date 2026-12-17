@@ -9,14 +9,12 @@
 					"tag": "BIRT",
 					"date": "28 MAY 1892",
 					"place": "Waukena, Tulare, California, USA",
-					"notes": [],
 					"cites": []
 				},
 				{
 					"tag": "BIRT",
 					"date": "28 MAY 1892",
 					"place": "Waukena, Tulare, California, USA",
-					"notes": [],
 					"cites": [
 						{
 							"id": "social-security-death-index-israel-r-gamlin",
@@ -48,7 +46,6 @@
 					"tag": "RESI",
 					"date": "1910",
 					"place": "Castoria, San Joaquin, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1910-castoria-israel-r-gamlin",
@@ -60,7 +57,6 @@
 					"tag": "RESI",
 					"date": "1920",
 					"place": "Junction, Placer, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1920-junction-gamlin",
@@ -72,7 +68,6 @@
 					"tag": "RESI",
 					"date": "1930",
 					"place": "Township 3, Placer, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1930-township-3-gamlin",
@@ -84,7 +79,6 @@
 					"tag": "RESI",
 					"date": null,
 					"place": "Tulare, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "world-war-i-draft-registration-cards-israel-r-gamlin",
@@ -96,14 +90,12 @@
 					"tag": "DEAT",
 					"date": "22 JUN 1971",
 					"place": "Fresno, Fresno, California, USA",
-					"notes": [],
 					"cites": []
 				},
 				{
 					"tag": "DEAT",
 					"date": "22 JUN 1971",
 					"place": "Fresno, Fresno, California, United States of America",
-					"notes": [],
 					"cites": [
 						{
 							"id": "social-security-death-index-israel-r-gamlin",
@@ -116,7 +108,6 @@
 					]
 				}
 			],
-			"notes": [],
 			"sources": [
 				"social-security-death-index-israel-r-gamlin",
 				"california-death-index-israel-r-gamlin",
@@ -135,9 +126,6 @@
 					"tag": "BIRT",
 					"date": "21 JUL 1849",
 					"place": "Odanak, Centre-du-Quebec Region, Quebec, Canada",
-					"notes": [
-						"Born Damase Gamelin. Death certificate says 1849, but baptism record seems to show 1848"
-					],
 					"cites": [
 						{
 							"id": "quebec-vital-and-church-records-thomas-gamlin",
@@ -177,7 +165,6 @@
 					"tag": "BAPM",
 					"date": "22 JUL 1848",
 					"place": "Odanak, Québec, Canada",
-					"notes": [],
 					"cites": [
 						{
 							"id": "quebec-vital-and-church-records-thomas-gamlin",
@@ -190,7 +177,6 @@
 					"title": "Arrival",
 					"date": "1857",
 					"place": null,
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1910-castoria-thomas-gamlin",
@@ -202,9 +188,6 @@
 					"tag": "RESI",
 					"date": "1861",
 					"place": "St-François-du-Lac, Yamaska, Canada East, Canada",
-					"notes": [
-						"Religion: Roman Catholic; Marital Status: Single; Relation to Head of House: Head"
-					],
 					"cites": [
 						{
 							"id": "census-1861-canada-thomas-gamlin",
@@ -216,7 +199,6 @@
 					"tag": "RESI",
 					"date": "1880",
 					"place": "Lemoore, Tulare, California, United States",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1880-lemoore-gamlin",
@@ -228,7 +210,6 @@
 					"tag": "RESI",
 					"date": "1910",
 					"place": "Castoria, San Joaquin, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1910-castoria-thomas-gamlin",
@@ -240,7 +221,6 @@
 					"tag": "RESI",
 					"date": "1920",
 					"place": "Township 3, Placer, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1920-township-3-gamlin",
@@ -252,7 +232,6 @@
 					"tag": "RESI",
 					"date": "1930",
 					"place": "Township 13, Placer, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1930-township-13-gamlin",
@@ -264,7 +243,6 @@
 					"tag": "DEAT",
 					"date": "7 APR 1933",
 					"place": "Auburn, Placer County, California, United States of America",
-					"notes": [],
 					"cites": [
 						{
 							"id": "california-death-index-thomas-gamlin",
@@ -280,7 +258,6 @@
 					"tag": "BURI",
 					"date": null,
 					"place": "Auburn, Placer County, California, United States of America",
-					"notes": [],
 					"cites": [
 						{
 							"id": "find-a-grave-index-thomas-gamlin",
@@ -288,9 +265,6 @@
 						}
 					]
 				}
-			],
-			"notes": [
-				"Birth surname Gamelin - lots of Gamelins in Oise, Fr - A huguenot region\n\nCastoria - now named French Camp"
 			],
 			"sources": [
 				"quebec-vital-and-church-records-thomas-gamlin",
@@ -314,7 +288,6 @@
 					"tag": "BIRT",
 					"date": "23 NOV 1855",
 					"place": "Paradise Valley, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1920-township-3-gamlin",
@@ -338,7 +311,6 @@
 					"tag": "RESI",
 					"date": "1880",
 					"place": "Lemoore, Tulare, California, United States",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1880-lemoore-gamlin",
@@ -350,7 +322,6 @@
 					"tag": "RESI",
 					"date": "1910",
 					"place": "Castoria, San Joaquin, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1910-castoria-thomas-gamlin",
@@ -362,7 +333,6 @@
 					"tag": "RESI",
 					"date": "1920",
 					"place": "Township 3, Placer, California",
-					"notes": [],
 					"cites": [
 						{
 							"id": "census-1920-township-3-gamlin",
@@ -374,12 +344,8 @@
 					"tag": "DEAT",
 					"date": "1922",
 					"place": null,
-					"notes": [],
 					"cites": []
 				}
-			],
-			"notes": [
-				"Turrenne lists Father from Indiana, Mother from Indiana or Kentucky. Vanished between 1920 and 1930 census.\n\nFound a Turrene Purcells that matches Mother from Indiana, Father Indiana. Family tree shows death in 1922."
 			],
 			"sources": [
 				"census-1920-township-3-gamlin",
@@ -398,7 +364,6 @@
 					"tag": "BIRT",
 					"date": "11 FEB 1821",
 					"place": "Canada",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -411,7 +376,6 @@
 					"tag": "BIRT",
 					"date": "11 FEB 1825",
 					"place": "St. Francois du Lac, Yamaska, Quebec",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -424,14 +388,12 @@
 					"tag": "BIRT",
 					"date": "26 MAY 1831",
 					"place": "Logansport, Indiana, USA",
-					"notes": [],
 					"cites": []
 				},
 				{
 					"tag": "DEAT",
 					"date": "3 JAN 1915",
 					"place": "Los Angeles, Los Angeles, California, USA",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -444,14 +406,12 @@
 					"tag": "BIRT",
 					"date": "6 OCT 1835",
 					"place": "Indianapolis, Marion, Indiana, USA",
-					"notes": [],
 					"cites": []
 				},
 				{
 					"tag": "DEAT",
 					"date": "3 MAY 1922",
 					"place": "Los Angeles, Los Angeles, California, USA",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -464,7 +424,6 @@
 					"tag": "BIRT",
 					"date": "ABT 1875",
 					"place": "California",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -477,7 +436,6 @@
 					"tag": "BIRT",
 					"date": "ABT 1877",
 					"place": "California",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -490,7 +448,6 @@
 					"tag": "BIRT",
 					"date": "ABT 1878",
 					"place": "California",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -503,14 +460,12 @@
 					"tag": "BIRT",
 					"date": "28 MAY 1904",
 					"place": "OROSI, California, USA",
-					"notes": [],
 					"cites": []
 				},
 				{
 					"tag": "DEAT",
 					"date": "3 NOV 1996",
 					"place": "Hamilton, Ravalli County, Montana, United States of America",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -523,14 +478,12 @@
 					"tag": "BIRT",
 					"date": "28 DEC 1926",
 					"place": "Fresno, Fresno, CA, USA",
-					"notes": [],
 					"cites": []
 				},
 				{
 					"tag": "DEAT",
 					"date": "25 MAR 1972",
 					"place": "Fresno, Fresno, CA, USA",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -543,14 +496,12 @@
 					"tag": "BIRT",
 					"date": "20 NOV 1930",
 					"place": "Placer, California",
-					"notes": [],
 					"cites": []
 				},
 				{
 					"tag": "DEAT",
 					"date": "7 DEC 2017",
 					"place": "Volcano, Amador, California",
-					"notes": [],
 					"cites": []
 				}
 			]
@@ -587,7 +538,6 @@
 					"tag": "MARR",
 					"date": "21 DEC 1872",
 					"place": "Kings, California, USA",
-					"notes": [],
 					"cites": [
 						{
 							"id": "california-county-birth-marriage-and-death-records-thomas-gamlin",
@@ -609,7 +559,6 @@
 					"tag": "MARR",
 					"date": "18 JUN 1925",
 					"place": "Auburn, Placer, California, USA",
-					"notes": [],
 					"cites": []
 				}
 			]

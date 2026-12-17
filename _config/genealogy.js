@@ -35,9 +35,8 @@ export function mergeFacts(list) {
 	for (const f of sorted) {
 		const match = result.find((r) => r.tag === f.tag && r.title === f.title && (ONCE.has(f.tag) || r.place === f.place) &&
 			(r.date === f.date || (ONCE.has(f.tag) && /^\d{4}$/.test(f.date ?? "") && yearOf(r.date) === Number(f.date))));
-		if (!match) { result.push({ ...f, cites: [...f.cites], notes: [...(f.notes ?? [])], otherPlaces: [] }); continue; }
+		if (!match) { result.push({ ...f, cites: [...f.cites], otherPlaces: [] }); continue; }
 		for (const c of f.cites) if (!match.cites.some((x) => citeKey(x) === citeKey(c))) match.cites.push(c);
-		for (const n of f.notes ?? []) if (!match.notes.includes(n)) match.notes.push(n);
 		if (!match.place) match.place = f.place;
 		else if (f.place && f.place !== match.place && f.local) match.otherPlaces.push({ place: f.place, cites: f.cites });
 	}
@@ -102,7 +101,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		if (!TYPES[f.type]) errors.push(`${who}: unknown fact type "${f.type}"`);
 		if (f.type === "event" && !f.title) errors.push(`${who}: an event needs a title`);
 		if (!f.sources?.length) errors.push(`${who}: a ${f.type} has no source`);
-		return { tag: TYPES[f.type], title: f.title, date, place: f.place ?? null, sort: f.sort, preferred: !!f.preferred, notes: f.note ? [f.note] : [], local: true,
+		return { tag: TYPES[f.type], title: f.title, date, place: f.place ?? null, sort: f.sort, preferred: !!f.preferred, local: true,
 			cites: (f.sources ?? []).map((s) => checkCite(parseCite(s), who)) };
 	};
 
@@ -117,8 +116,8 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		if (d.ancestry_id) byAncestry[d.ancestry_id] = f.id;
 		const local = (d.facts ?? []).map((x) => localFact(x, who));
 		people[f.id] = { id: f.id, url: `/Genealogy/persons/${f.slug}/`, name: d.name, plain: plainName(d.name), nickname: d.nickname, sex: d.sex, ancestryId: d.ancestry_id,
-			data: d, body: f.body, input: f.input, localFacts: local, facts: mergeFacts([...(a?.facts ?? []), ...local]),
-			notes: a?.notes ?? [], extraCites: (a?.sources ?? []).map((id) => ({ id, page: "" })), otherTrees: !!a?.otherTrees,
+			data: d, input: f.input, localFacts: local, facts: mergeFacts([...(a?.facts ?? []), ...local]),
+			extraCites: (a?.sources ?? []).map((id) => ({ id, page: "" })), otherTrees: !!a?.otherTrees,
 			questioned: Object.fromEntries((d.questioned_sources ?? []).map((q) => { checkCite({ id: q.source }, who); return [q.source, q.reason]; })),
 			aka: (d.also_known_as ?? []).map((x) => ({ name: x.name, plain: plainName(x.name), type: x.type, cites: (x.sources ?? []).map((s) => checkCite(parseCite(s), who)) })) };
 	}
@@ -162,7 +161,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 	}
 	for (const f of families.values()) f.facts = mergeFacts([...f.ancestryFacts, ...f.localFacts]);
 
-	// Numbered citations. The story comes first, then the facts table.
+	// Numbered citations, in the order they appear on the page
 	const usedFor = {};
 	function numberer() {
 		const list = [], numbers = {};
@@ -173,7 +172,6 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 
 	for (const p of Object.values(people)) {
 		const n = numberer();
-		bodyCites(p.body).forEach((c) => n.add(checkCite(c, p.id)));
 		p.aka.forEach((a) => { a.numbers = n.addAll(a.cites); });
 		const note = (c, label) => { const u = ((usedFor[c.id] ??= {})[p.id] ??= []); if (!u.includes(label)) u.push(label); };
 		const view = (f) => ({ ...f, when: niceDate(f.date), numbers: n.addAll(f.cites), otherPlaces: f.otherPlaces.map((o) => ({ ...o, numbers: n.addAll(o.cites) })) });
@@ -204,7 +202,6 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		p.born = niceDate(p.facts.find((f) => f.tag === "BIRT")?.date);
 		p.died = niceDate(p.facts.find((f) => f.tag === "DEAT")?.date);
 		p.sources = sourceList(n, p.questioned);
-		byInput[p.input] = { numbers: n.numbers };
 	}
 
 	const SKIP = new Set(["person", "name", "ancestry_id", "ancestry_record", "note"]);

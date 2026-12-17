@@ -35,6 +35,10 @@ Everything is in content/genealogy. Each folder has an example.md that explains 
 
 Shared pieces of the templates are in _includes/genealogy. archives.yml says who holds the originals of each Ancestry collection.
 
+### When sources disagree
+
+Differences are listed under Discrepancies on the person's page. To remove one, use *disregard* with a reason: in the public-source file if the record is wrong, or on the fact in the person's file if it came from family papers. Both example.md files show how.
+
 ### Updating from Ancestry
 
 This is one way: nothing goes back to Ancestry.

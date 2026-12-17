@@ -24,9 +24,14 @@ people:
   - person: example             # The file name in persons/
     name_in_record: Jane Smith
     born: about 1851
-    birthplace: California
+    birthplace: Nevada
     occupation: Storekeeper
-    note: Other sources say she was born in 1850.
+    # To disregard something the record got wrong, leave it above as recorded and say why here.
+    # It stays on this page with your reason, but isn't listed as a discrepancy on the person's
+    # page. If Ancestry misread a correct record, fix the value above instead and use `note`.
+    disregard:
+      birthplace: Probably recorded wrong at the time. The family letter says California.
+    note: She was visiting her sister when the census was taken.
     # ancestry_record: "123"    # Added by the import so it can recognize the record. Leave it alone.
   - name: Robert Smith          # Someone without a file
     born: about 1848

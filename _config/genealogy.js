@@ -109,6 +109,17 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 			recordDate: d.record_date == null ? null : String(d.record_date), place: d.place, listed: d.people ?? [], body: f.body, input: f.input });
 	}
 
+	// `disregard` always needs a reason, and has to be about something the record says
+	const checkReason = (reason, who, what) => { if (typeof reason !== "string" || !reason.trim()) errors.push(`${who}: say why ${what} is disregarded`); };
+	for (const s of Object.values(sources)) for (const e of s.listed) if (e?.disregard !== undefined) {
+		const who = `${s.id}, ${e.person ?? e.name}`;
+		if (!e.disregard || typeof e.disregard !== "object") { errors.push(`${who}: list the fields to disregard, each with a reason`); continue; }
+		for (const [field, reason] of Object.entries(e.disregard)) {
+			if (e[field] == null || field === "disregard") errors.push(`${who}: can't disregard "${field}", which isn't listed for this person`);
+			checkReason(reason, who, `"${field}"`);
+		}
+	}
+
 	const checkCite = (c, who) => { if (!sources[c.id]) errors.push(`${who}: unknown source "${c.id}"`); return c; };
 	const localFact = (f, who) => {
 		const date = normDate(f.date);
@@ -116,6 +127,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		if (!TYPES[f.type]) errors.push(`${who}: unknown fact type "${f.type}"`);
 		if (f.type === "event" && !f.title) errors.push(`${who}: an event needs a title`);
 		if (!f.sources?.length) errors.push(`${who}: a ${f.type} has no source`);
+		if ("disregard" in f) { checkReason(f.disregard, who, `a ${f.type}`); (f.sources ?? []).forEach((s) => checkCite(parseCite(s), who)); return null; }
 		return { tag: TYPES[f.type], title: f.title, date, place: f.place ?? null, sort: f.sort, preferred: !!f.preferred, local: true,
 			cites: (f.sources ?? []).map((s) => checkCite(parseCite(s), who)) };
 	};
@@ -129,7 +141,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		const a = d.ancestry_id ? ancestry.people[d.ancestry_id] : null;
 		if (d.ancestry_id && !a) errors.push(`${who}: ${d.ancestry_id} isn't in the imported data. Run the import again.`);
 		if (d.ancestry_id) byAncestry[d.ancestry_id] = f.id;
-		const local = (d.facts ?? []).map((x) => localFact(x, who));
+		const local = (d.facts ?? []).map((x) => localFact(x, who)).filter(Boolean);
 		people[f.id] = { id: f.id, url: `/Genealogy/persons/${f.slug}/`, name: d.name, plain: plainName(d.name), nickname: d.nickname, sex: d.sex, ancestryId: d.ancestry_id,
 			data: d, input: f.input, localFacts: local, facts: mergeFacts([...(a?.facts ?? []), ...local]),
 			extraCites: (a?.sources ?? []).map((id) => ({ id, page: "" })), otherTrees: !!a?.otherTrees,
@@ -162,7 +174,8 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		const s = key(m.spouse); ref(s, p.id);
 		const k = famKey(p.id, s);
 		if (!families.has(k)) families.set(k, { husband: p.sex === "F" ? s : p.id, wife: p.sex === "F" ? p.id : s, children: [], ancestryFacts: [], localFacts: [] });
-		families.get(k).localFacts.push(localFact({ ...m, type: "marriage" }, p.id));
+		const fact = localFact({ ...m, type: "marriage" }, p.id);
+		if (fact) families.get(k).localFacts.push(fact);
 	}
 	for (const p of Object.values(people)) if (p.data.parents) {
 		const pair = p.data.parents.map(key); pair.forEach((x) => ref(x, p.id));
@@ -204,6 +217,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 			for (const { id, e } of field ? says : []) if (e[field] && !known.some((k) => sameAsRecord(k, e[field]))) {
 				// The tree may cite this record for a value the record doesn't give
 				values.forEach((v) => { if (known.includes(v.text)) v.cites = v.cites.filter((c) => c.id !== id); });
+				if (e.disregard?.[field]) continue;
 				add(String(e[field]), [{ id, page: "" }], (a, b) => a === b);
 			}
 			if (values.length > 1) found.push({ about, label, values: values.map((v) => ({ text: part === "date" ? niceDate(v.text) : v.text, numbers: n.addAll(v.cites.filter((c) => !p.questioned[c.id])) })) });
@@ -258,7 +272,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		p.sources = sourceList(n, p.questioned);
 	}
 
-	const SKIP = new Set(["person", "name", "ancestry_id", "ancestry_record", "note"]);
+	const SKIP = new Set(["person", "name", "ancestry_id", "ancestry_record", "note", "disregard"]);
 	for (const s of Object.values(sources)) {
 		const n = numberer();
 		bodyCites(s.body).forEach((c) => n.add(checkCite(c, s.id)));
@@ -268,7 +282,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 			const e = typeof x === "string" ? { person: x } : x;
 			const known = e.person ?? (byAncestry[e.ancestry_id] || null);
 			const r = known ? ref(known, s.id) : { plain: plainName(e.name) };
-			return { ref: r, note: e.note, fields: Object.entries(e).filter(([k, v]) => !SKIP.has(k) && v != null && v !== "").map(([k, v]) => ({ label: humanize(k), value: v instanceof Date ? v.toISOString().slice(0, 10) : v })) };
+			return { ref: r, note: e.note, fields: Object.entries(e).filter(([k, v]) => !SKIP.has(k) && v != null && v !== "").map(([k, v]) => ({ label: humanize(k), disregarded: e.disregard?.[k], value: v instanceof Date ? v.toISOString().slice(0, 10) : v })) };
 		});
 		s.usedBy = Object.entries(usedFor[s.id] ?? {}).map(([id, labels]) => ({ ref: ref(id), labels }));
 	}

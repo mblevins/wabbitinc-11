@@ -27,7 +27,7 @@ layout: layouts/base.njk
 <table class="facts">
 	<tbody>
 		{%- for f in p.fields %}
-		<tr><th scope="row">{{ f.label }}</th><td>{{ f.value }}</td></tr>
+		<tr><th scope="row">{{ f.label }}</th><td>{{ f.value }}{% if f.disregarded %}<p class="aside">Disregarded: {{ f.disregarded }}</p>{% endif %}</td></tr>
 		{%- endfor %}
 	</tbody>
 </table>

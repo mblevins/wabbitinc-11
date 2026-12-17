@@ -11,7 +11,8 @@ people:
   - person: israel-gamlin-1892
     born: about 1893
     birthplace: Massachusetts
-    note: Other records say he was born in California.
+    disregard:
+      birthplace: This was likely where his father came from (not born)
     residence: Junction, Placer, California
     ancestry_record: "5598059"
 ---

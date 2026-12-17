@@ -27,6 +27,21 @@ export const parseCite = (s) => { const m = String(s).trim().match(/^(\S+)\s*([\
 const bodyCites = (body) => [...body.matchAll(/\[@([^\]]+)\]/g)].map((m) => parseCite(m[1]));
 const humanize = (k) => { const s = k.replace(/_/g, " "); return s[0].toUpperCase() + s.slice(1); };
 
+// Do two dates fit together? "Jun 1971" fits "22 Jun 1971", and "about 1851" fits 1849.
+const APPROX_YEARS = 2;
+export function datesAgree(a, b) {
+	const [x, y] = [a, b].map((d) => normDate(String(d).replace(/^about /i, "ABT ")));
+	if (!yearOf(x) || !yearOf(y)) return true;
+	const exact = (d) => /^(\d{1,2} )?([A-Z]{3} )?\d{4}$/.test(d) && !/^ABT|^BEF|^AFT|^EST|^CAL/.test(d);
+	if (exact(x) && exact(y)) {
+		const p = x.split(" ").reverse(), q = y.split(" ").reverse(); // year, month, day
+		return p.every((v, i) => q[i] === undefined || v === q[i]);
+	}
+	return Math.abs(yearOf(x) - yearOf(y)) <= APPROX_YEARS;
+}
+const firstPart = (p) => String(p).split(",")[0].trim().toLowerCase();
+const words = (p) => String(p).toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 3);
+
 // The same date means the same fact, so the sources are joined.
 // A bare year folds into a full date in that year.
 export function mergeFacts(list) {
@@ -170,6 +185,43 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 	}
 	const sourceList = (n, questioned = {}) => n.list.map((c, i) => ({ n: i + 1, page: c.page, source: sources[c.id], questioned: questioned[c.id] })).filter((x) => x.source);
 
+	// Where the sources disagree: between facts, and between a fact and what a public record says
+	function findDiscrepancies(p, marriages, n) {
+		const found = [];
+		const says = Object.values(sources).filter((s) => s.type === "public" && !p.questioned[s.id]).flatMap((s) =>
+			s.listed.filter((e) => e.person === p.id || (e.ancestry_id && byAncestry[e.ancestry_id] === p.id)).map((e) => ({ id: s.id, e })));
+		const compare = (about, label, facts, part, field, same, sameAsRecord) => {
+			const values = [];
+			const add = (text, cites, agree) => {
+				const v = values.find((x) => agree(x.text, text));
+				if (!v) values.push({ text, cites: [...cites] });
+				else for (const c of cites) if (!v.cites.some((x) => citeKey(x) === citeKey(c))) v.cites.push(c);
+			};
+			for (const f of facts) if (f[part]) add(f[part], f.cites, same);
+			if (part === "place") for (const f of facts) for (const o of f.otherPlaces) add(o.place, o.cites, same);
+			if (!values.length) return;
+			const known = values.map((v) => v.text);
+			for (const { id, e } of field ? says : []) if (e[field] && !known.some((k) => sameAsRecord(k, e[field]))) {
+				// The tree may cite this record for a value the record doesn't give
+				values.forEach((v) => { if (known.includes(v.text)) v.cites = v.cites.filter((c) => c.id !== id); });
+				add(String(e[field]), [{ id, page: "" }], (a, b) => a === b);
+			}
+			if (values.length > 1) found.push({ about, label, values: values.map((v) => ({ text: part === "date" ? niceDate(v.text) : v.text, numbers: n.addAll(v.cites.filter((c) => !p.questioned[c.id])) })) });
+		};
+		const samePlace = (a, b) => firstPart(a) === firstPart(b), sharesWord = (a, b) => words(b).some((w) => words(a).includes(w));
+		for (const [tag, date, place, dateField, placeField] of [["BIRT", "Date of birth", "Place of birth", "born", "birthplace"], ["BAPM", "Date of baptism", "Place of baptism", "baptized"], ["DEAT", "Date of death", "Place of death", "died", "death_place"], ["BURI", "Date of burial", "Place of burial"]]) {
+			const facts = p.facts.filter((f) => f.tag === tag);
+			compare(tag, date, facts, "date", dateField, datesAgree, datesAgree);
+			compare(tag, place, facts, "place", placeField, samePlace, sharesWord);
+		}
+		for (const f of marriages) {
+			const spouse = ref(f.husband === p.id ? f.wife : f.husband, p.id)?.plain;
+			compare(f, `Marriage to ${spouse}`, f.facts, "date", null, datesAgree);
+			compare(f, `Place of marriage to ${spouse}`, f.facts, "place", null, samePlace);
+		}
+		return found;
+	}
+
 	for (const p of Object.values(people)) {
 		const n = numberer();
 		p.aka.forEach((a) => { a.numbers = n.addAll(a.cites); });
@@ -188,10 +240,10 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		const mine = [...families.values()].filter((f) => f.husband === p.id || f.wife === p.id);
 		for (const f of mine) if (f.facts.length) {
 			const spouse = ref(f.husband === p.id ? f.wife : f.husband, p.id);
-			rows.push(row("Married", f.facts, (yearOf(f.facts[0].date) || 9000) - 0.5, { person: spouse }));
+			rows.push(row("Married", f.facts, (yearOf(f.facts[0].date) || 9000) - 0.5, { person: spouse, about: f }));
 		}
 		rows.sort((a, b) => a.order - b.order);
-		p.rows = rows.map((r) => { const v = r.facts.map(view); return { label: r.label, person: r.person, main: v[0], others: v.slice(1) }; });
+		p.rows = rows.map((r) => { const v = r.facts.map(view); return { label: r.label, person: r.person, main: v[0], about: r.about ?? r.facts[0].tag }; });
 		const bornTo = [...families.values()].find((f) => f.children.includes(p.id));
 		p.family = {
 			parents: bornTo ? [bornTo.husband, bornTo.wife].filter(Boolean).map((x) => ref(x, p.id)).filter(Boolean) : [],
@@ -199,6 +251,8 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		};
 		p.extraCites.forEach((c) => { if (!n.list.some((x) => x.id === c.id)) n.add(checkCite(c, p.id)); });
 		n.list.forEach((c) => { (usedFor[c.id] ??= {})[p.id] ??= []; });
+		p.discrepancies = findDiscrepancies(p, mine, n);
+		p.rows.forEach((r) => { r.disagree = p.discrepancies.some((d) => d.about === r.about); });
 		p.born = niceDate(p.facts.find((f) => f.tag === "BIRT")?.date);
 		p.died = niceDate(p.facts.find((f) => f.tag === "DEAT")?.date);
 		p.sources = sourceList(n, p.questioned);

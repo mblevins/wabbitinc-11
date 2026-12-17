@@ -273,10 +273,9 @@ function gedcom(combined) {
 // ---------- Report ----------
 for (const d of drafts) if (d.people.every(([, p]) => !Object.keys(p.fields).length)) report.push(`${d.slug}.md: the export has no details for this record, so add them from Ancestry if you like`);
 for (const p of peopleWithPages) {
-	for (const [t, word] of [["BIRT", "birth"], ["DEAT", "death"], ["BURI", "burial"]]) { const f = p.facts.filter((x) => x.tag === t); if (f.length > 1) report.push(`${p.plain}: sources disagree on the ${word} (${f.map((x) => niceDate(x.date) || x.place).join(" / ")}). The first is shown as the main one.`); }
+	for (const d of p.discrepancies) report.push(`${p.plain}: sources disagree. ${d.label}: ${d.values.map((v) => v.text).join(" / ")}`);
 	for (const [s, why] of Object.entries(p.questioned)) report.push(`${p.plain}: questioned source ${s}. ${why}`);
 }
-for (const f of model.families) if (f.facts.length > 1) report.push(`${[f.husband, f.wife].map((x) => model.ref(x).plain).join(" and ")}: sources disagree on the marriage (${f.facts.map((x) => niceDate(x.date)).join(" / ")}). The first is shown as the main one.`);
 if (scrubbed) report.push(`Removed Social Security numbers from ${scrubbed} lines of the export`);
 const summary = [...new Set(report)];
 

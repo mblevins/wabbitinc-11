@@ -8,12 +8,7 @@
 		<tr>
 			<th scope="row">{{ row.label }}{% if row.person %} {{ personLink(row.person, false) }}{% endif %}</th>
 			<td>{{ whenWhere(row.main) }}
-				{%- for o in row.main.otherPlaces %}
-				<p class="aside">Place also given as {{ o.place }}{{ cites(o.numbers) }}</p>
-				{%- endfor %}
-				{%- for f in row.others %}
-				<p class="aside">Also recorded as {{ whenWhere(f) }}</p>
-				{%- endfor %}
+				{%- if row.disagree %} <a class="quiet" href="#discrepancies">sources disagree</a>{% endif %}
 			</td>
 		</tr>
 	{%- endfor %}

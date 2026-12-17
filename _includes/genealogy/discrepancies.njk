@@ -1,0 +1,21 @@
+{# Filled in automatically where sources disagree. The first value is the one used on the page. #}
+{% from "genealogy/macros.njk" import cites %}
+{%- if person.discrepancies.length %}
+<h2 id="discrepancies">Discrepancies</h2>
+<table class="facts">
+	<tbody>
+	{%- for d in person.discrepancies %}
+		<tr>
+			<th scope="row">{{ d.label }}</th>
+			<td>
+				<ul class="values">
+				{%- for v in d.values %}
+					<li>{{ v.text }}{{ cites(v.numbers) }}{% if loop.first %} <span class="quiet">(used above)</span>{% endif %}</li>
+				{%- endfor %}
+				</ul>
+			</td>
+		</tr>
+	{%- endfor %}
+	</tbody>
+</table>
+{%- endif %}

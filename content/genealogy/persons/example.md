@@ -19,7 +19,7 @@ also_known_as:
     sources: [example-scan p. 2]
 
 # Sources are the name of a scanned or public-source file, then the page if there is one.
-# If two facts have the same type but different dates, the page shows both.
+# If two birth, death, burial or marriage facts differ, the page lists them under Discrepancies.
 facts:
   - type: birth                 # birth, baptism, residence, event, death or burial
     date: 4 MAR 1850            # Also: 1850, MAR 1850, ABT 1850, BEF 1850, AFT 1850

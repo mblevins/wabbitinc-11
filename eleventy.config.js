@@ -4,6 +4,7 @@ import pluginNavigation from "@11ty/eleventy-navigation";
 import markdownIt from 'markdown-it'
 import pluginFilters from "./_config/filters.js";
 import Image from "@11ty/eleventy-img";
+import { citationPlugin } from "./_config/genealogy.js";
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {
@@ -57,7 +58,16 @@ export default async function(eleventyConfig) {
     typographer: true
   })
 
+  // Numbered source links in the genealogy pages
+  md.use(citationPlugin)
+
   eleventyConfig.setLibrary("md", md )
+  eleventyConfig.addFilter("markdown", (text) => md.render(text ?? ""))
+
+	// These are shown on their scan's own page, so they don't need pages of their own
+	eleventyConfig.ignores.add("content/genealogy/scanned/*/transcription.md")
+	eleventyConfig.ignores.add("content/genealogy/scanned/*/images.html")
+	eleventyConfig.addWatchTarget("content/genealogy/archives.yml")
   
 
 	// Filters

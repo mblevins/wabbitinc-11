@@ -1,0 +1,19 @@
+{# Expects `sourceList` #}
+{% from "genealogy/macros.njk" import kindLabel %}
+{%- if sourceList.length %}
+<h2>Sources</h2>
+<ol class="source-list">
+	{%- for s in sourceList %}
+	<li id="source-{{ s.n }}">
+		{%- if s.source.url %}<a href="{{ s.source.url }}">{{ s.source.title }}</a>{% else %}{{ s.source.title }}{% endif %}
+		{%- if s.source.author %}, by {{ s.source.author }}{% endif %}
+		{%- if s.page %}, {{ s.page }}{% endif %}.
+		{%- if s.source.type == "scanned" %} <span class="quiet">Family papers.{% if s.source.note %} {{ s.source.note }}{% endif %}</span>
+		{%- else %}{% if s.source.citation %} {{ s.source.citation }}.{% endif %}
+		{%- if s.source.kind != "record" %} <span class="quiet">{{ kindLabel(s.source.kind) }}.</span>{% endif %}
+		{%- endif %}
+		{%- if s.questioned %} <strong>Questioned:</strong> {{ s.questioned }}{% endif %}
+	</li>
+	{%- endfor %}
+</ol>
+{%- endif %}

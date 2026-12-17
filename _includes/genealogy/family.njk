@@ -1,0 +1,15 @@
+{% from "genealogy/macros.njk" import personLink, personLinks %}
+{%- if person.family.parents.length or person.family.marriages.length %}
+<h2>Family</h2>
+<ul>
+	{%- if person.family.parents.length %}
+	<li>Parents: {{ personLinks(person.family.parents) }}</li>
+	{%- endif %}
+	{%- for m in person.family.marriages %}
+	{%- if m.spouse %}<li>Spouse: {{ personLink(m.spouse) }}</li>{% endif %}
+	{%- if m.children.length %}
+	<li>Children in the tree: {{ personLinks(m.children) }}</li>
+	{%- endif %}
+	{%- endfor %}
+</ul>
+{%- endif %}

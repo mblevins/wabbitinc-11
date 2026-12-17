@@ -20,8 +20,32 @@ Scans are pushed to a cloudflare bucket. To process a set of scans:
 
 - Scan the pictures with a camera
 - Export the pictures to a scan directory /scans/scan{date}{seq-num}
-- Create a matching content/scans directory and copy content/scans/scan26082501/index.md. An images and optionally transcription snippet will be generated (if it shouldn' be transcribed, remove the transcription include)
-- Run *process_scan.sh -t scan{date}{seq-num}* (remove the -t if it shouldn't be transcribed)
+- Create a matching content/genealogy/scanned directory and copy content/genealogy/scanned/example.md into it as index.md. The example explains each field.
+- Run *process_scan.sh -t scan{date}{seq-num}* (remove the -t if it shouldn't be transcribed). The page picks up the images and transcription by itself.
+
+## Genealogy
+
+Everything is in content/genealogy. Each folder has an example.md that explains its fields. The examples are drafts, so they only show up when testing locally.
+
+| Folder | What's in it | Template |
+|---|---|---|
+| persons | One file per person | _includes/layouts/person.njk |
+| scanned | Family papers | _includes/layouts/scanned.njk |
+| public-source | One file per census page or other public record | _includes/layouts/public-source.njk |
+
+Shared pieces of the templates are in _includes/genealogy. archives.yml says who holds the originals of each Ancestry collection.
+
+### Updating from Ancestry
+
+This is one way: nothing goes back to Ancestry.
+
+- Export the tree from Ancestry (Tree Settings, Export tree) and unzip it into ~/ancestry-scratch
+- Run *npm run import-genealogy -- ~/ancestry-scratch/{file}.ged*
+- Read the report it prints, check any new files in public-source, then commit
+
+Markdown files are never overwritten. Only _data/ancestry.json is replaced. Run the import again after adding a person with an ancestry_id. It also writes GEDCOM files to ~/ancestry-scratch/genealogy-output.
+
+**Never commit an Ancestry export.** They contain Social Security numbers and living people.
 
 ## Production
 

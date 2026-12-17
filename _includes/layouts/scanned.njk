@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+---
+{% from "genealogy/macros.njk" import personLink %}
+{% set source = genealogy.sources[id or page.fileSlug] %}
+<h1 class="h1-post">{{ title }}</h1>
+<small><em><p class="p1-post"><time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time></p></em></small>
+{%- if source.author %}
+<p>By {{ source.author }}</p>
+{%- endif %}
+
+{{ content | safe }}
+
+{%- if source.people.length or source.usedBy.length %}
+<h2>People</h2>
+<ul>
+	{%- for p in source.people %}
+	<li>{{ personLink(p.ref) }}{% if p.note %}: {{ p.note }}{% endif %}</li>
+	{%- endfor %}
+	{%- for u in source.usedBy %}
+	{%- set already = false %}
+	{%- for p in source.people %}{% if p.ref.key == u.ref.key %}{% set already = true %}{% endif %}{% endfor %}
+	{%- if not already %}
+	<li>{{ personLink(u.ref) }}</li>
+	{%- endif %}
+	{%- endfor %}
+</ul>
+{%- endif %}
+
+{%- if source.transcription %}
+<h2>Transcription</h2>
+{{ source.transcription | markdown | safe }}
+{%- endif %}
+
+{%- if source.images %}
+<h2>Original Images</h2>
+{{ source.images | markdown | safe }}
+{%- endif %}
+
+{% set sourceList = source.sources %}
+{% include "genealogy/sources.njk" %}

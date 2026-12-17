@@ -309,3 +309,58 @@ figcaption {
   margin-block: 1rem;
 }
 
+
+/* Genealogy pages */
+.lifespan,
+.quiet,
+.aside {
+  color: var(--text-light);
+}
+
+.lifespan {
+  margin-top: 0;
+}
+
+.aside {
+  font-size: 0.95rem;
+  margin: 0.5rem 0 0;
+}
+
+.cite a {
+  text-decoration: none;
+  padding: 0 0.1em;
+}
+
+.source-list li {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+table.facts {
+  width: 100%;
+}
+
+table.facts th {
+  width: 9rem;
+  vertical-align: top;
+}
+
+@media only screen and (max-width: 600px) {
+  table.facts,
+  table.facts tbody,
+  table.facts tr,
+  table.facts th,
+  table.facts td {
+    display: block;
+    width: auto;
+  }
+
+  table.facts td {
+    border-top: 0;
+  }
+
+  table.facts tr {
+    margin-bottom: 0.75rem;
+  }
+}

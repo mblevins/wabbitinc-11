@@ -11,7 +11,8 @@
     "start-ghpages": "npx @11ty/eleventy --pathprefix=/eleventy-base-blog/ --serve --quiet",
     "debug": "cross-env DEBUG=Eleventy* npx @11ty/eleventy",
     "debugstart": "cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
-    "benchmark": "cross-env DEBUG=Eleventy:Benchmark* npx @11ty/eleventy"
+    "benchmark": "cross-env DEBUG=Eleventy:Benchmark* npx @11ty/eleventy",
+    "import-genealogy": "node tools/genealogy/import.mjs"
   },
   "repository": {
     "type": "git",
@@ -28,6 +29,8 @@
     "@11ty/eleventy": "^3.1.1",
     "@11ty/eleventy-img": "^6.0.4",
     "@11ty/eleventy-navigation": "^1.0.4",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0",
     "luxon": "^3.6.1",
     "markdown-it": "^14.1.0",
     "markdown-it-image-figures": "^2.1.1",

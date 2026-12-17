@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+---
+{% from "genealogy/macros.njk" import cites %}
+{% set person = genealogy.people[id or page.fileSlug] %}
+<h1 class="h1-post">{{ person.plain }}</h1>
+<p class="lifespan">{{ person.born or "?" }} – {{ person.died or "?" }}
+{%- if person.nickname or person.aka.length %}<br>Also known as {% if person.nickname %}“{{ person.nickname }}”{% if person.aka.length %}, {% endif %}{% endif %}
+{%- for a in person.aka %}{{ a.plain }}{{ cites(a.numbers) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+
+{{ content | safe }}
+
+{% include "genealogy/family.njk" %}
+{% include "genealogy/facts.njk" %}
+
+{%- if person.notes.length %}
+<h2>Research notes</h2>
+{%- for n in person.notes %}
+<p>{{ n }}</p>
+{%- endfor %}
+{%- endif %}
+
+{% set sourceList = person.sources %}
+{% include "genealogy/sources.njk" %}
+{%- if person.otherTrees %}
+<p class="quiet">Some details may also come from other Ancestry members’ trees, which are unverified.</p>
+{%- endif %}

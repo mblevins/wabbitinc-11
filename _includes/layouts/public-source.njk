@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+---
+{% from "genealogy/macros.njk" import personLink, kindLabel %}
+{% set source = genealogy.sources[id or page.fileSlug] %}
+<h1>{{ source.title }}</h1>
+
+<table class="facts">
+	<tbody>
+		{%- if source.recordDate %}<tr><th scope="row">Date</th><td>{{ source.recordDate }}</td></tr>{% endif %}
+		{%- if source.place %}<tr><th scope="row">Place</th><td>{{ source.place }}</td></tr>{% endif %}
+		{%- if source.archive %}<tr><th scope="row">Archive</th><td>{{ source.archive }}</td></tr>{% endif %}
+		<tr><th scope="row">Collection</th><td>{{ source.series or source.collection }}</td></tr>
+		{%- for d in source.details %}
+		<tr><th scope="row">{{ d.label }}</th><td>{{ d.value }}</td></tr>
+		{%- endfor %}
+		<tr><th scope="row">Type</th><td>{{ kindLabel(source.kind) }}{% if source.archiveNote %}<p class="aside">{{ source.archiveNote }}</p>{% endif %}</td></tr>
+		{%- if source.externalUrl %}<tr><th scope="row">Link</th><td><a href="{{ source.externalUrl }}">View the source</a></td></tr>{% endif %}
+	</tbody>
+</table>
+
+{%- if source.people.length %}
+<h2>What it says</h2>
+{%- for p in source.people %}
+<h3>{{ personLink(p.ref) }}</h3>
+{%- if p.fields.length %}
+<table class="facts">
+	<tbody>
+		{%- for f in p.fields %}
+		<tr><th scope="row">{{ f.label }}</th><td>{{ f.value }}</td></tr>
+		{%- endfor %}
+	</tbody>
+</table>
+{%- endif %}
+{%- if p.note %}
+<p>{{ p.note }}</p>
+{%- endif %}
+{%- endfor %}
+{%- endif %}
+
+{%- if content | trim %}
+<h2>Notes</h2>
+{{ content | safe }}
+{%- endif %}
+
+{%- if source.usedBy.length %}
+<h2>Used as a source for</h2>
+<ul>
+	{%- for u in source.usedBy %}
+	<li>{{ personLink(u.ref) }}{% if u.labels.length %}: {{ u.labels | join(", ") }}{% endif %}</li>
+	{%- endfor %}
+</ul>
+{%- endif %}
+
+{% set sourceList = source.sources %}
+{% include "genealogy/sources.njk" %}
+{%- if source.kind != "member" %}
+<p class="quiet">Accessed through Ancestry.</p>
+{%- endif %}

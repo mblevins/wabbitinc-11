@@ -1,0 +1,8 @@
+{# Small pieces shared by the genealogy templates #}
+{% macro cites(numbers) %}{% for n in numbers %}<sup class="cite"><a href="#source-{{ n }}">[{{ n }}]</a></sup>{% endfor %}{% endmacro %}
+
+{% macro personLink(p, years=true) %}{% if p.url %}<a href="{{ p.url }}">{{ p.plain }}</a>{% else %}{{ p.plain }}{% endif %}{% if years and p.years %} ({{ p.years }}){% endif %}{% endmacro %}
+
+{% macro personLinks(list) %}{% for p in list %}{{ personLink(p) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
+
+{% macro kindLabel(kind) %}{% if kind == "index" %}Typed index{% elif kind == "publication" %}Printed work{% elif kind == "compilation" %}Compiled from others’ research{% elif kind == "member" %}Added by members of the public{% else %}Original record{% endif %}{% endmacro %}

@@ -1,0 +1,275 @@
+# Who holds the originals behind each Ancestry collection in the tree.
+# Keyed by Ancestry's collection number. Roll, page and film numbers still come
+# from each person's own citation, so they aren't repeated here.
+#
+# kind:   record       census page, register or government file
+#         index        a typed index; the original would say more
+#         publication  a printed or transcribed work
+#         compilation  gathered from others' research; a clue, not proof
+#         member       uploaded by other users; unverified
+# archive: who holds or issued the original (left out if there is no single one)
+# basis:  export       stated in your Ancestry export
+#         public       found on a public web page (see checked)
+# todo:   something still to confirm
+# skip:   true means the import never makes public-source files for it
+
+# ---------- United States census ----------
+"5058":
+  title: 1790 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: First Census of the United States, 1790, microfilm M637
+  basis: export
+"8058":
+  title: 1830 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Fifth Census of the United States, 1830, microfilm M19
+  basis: export
+"8054":
+  title: 1850 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Seventh Census of the United States, 1850, microfilm M432
+  basis: export
+"7667":
+  title: 1860 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Eighth Census of the United States, 1860, microfilm M653
+  basis: export
+"7163":
+  title: 1870 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Ninth Census of the United States, 1870, microfilm M593
+  basis: export
+"6742":
+  title: 1880 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Tenth Census of the United States, 1880, microfilm T9
+  basis: public
+  checked: https://familysearch.org/search/collection/1417683
+"7602":
+  title: 1900 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Twelfth Census of the United States, 1900, microfilm T623
+  basis: export
+"7884":
+  title: 1910 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Thirteenth Census of the United States, 1910, microfilm T624
+  basis: export
+"6061":
+  title: 1920 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Fourteenth Census of the United States, 1920, microfilm T625
+  basis: export
+"6224":
+  title: 1930 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Fifteenth Census of the United States, 1930, microfilm T626
+  basis: export
+"2442":
+  title: 1940 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Sixteenth Census of the United States, 1940, microfilm T627
+  basis: export
+"62308":
+  title: 1950 United States Federal Census
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: Seventeenth Census of the United States, 1950
+  basis: export
+
+# ---------- Other United States records ----------
+"6482":
+  title: World War I Draft Registration Cards, 1917-1918
+  kind: record
+  archive: National Archives and Records Administration, Washington, D.C.
+  series: World War I Selective Service System Draft Registration Cards, 1917-1918
+  basis: export
+"3693":
+  title: Social Security Death Index
+  kind: index
+  archive: Social Security Administration
+  series: Social Security Death Index, Master File
+  basis: export
+  note: These citations contain Social Security numbers, which the build removes.
+"2204":
+  title: Sons of the American Revolution Membership Applications, 1889-1970
+  kind: record
+  archive: National Society of the Sons of the American Revolution, Louisville, Kentucky
+  basis: export
+  note: The lineage in an application is the applicant's own claim.
+"1732":
+  title: U.S. Public Records Index, Volume 2
+  kind: index
+  archive: Merlin Data Publishing Corporation (compiler)
+  basis: export
+  note: Modern address listings.
+  skip: true
+"60525":
+  title: Find a Grave Index, 1600s-Current
+  kind: member
+  archive: Find a Grave
+  basis: export
+  note: Public, so these can link straight to the memorial page when the export gives one.
+
+# ---------- California ----------
+"5247":
+  title: California Birth Index, 1905-1995
+  kind: index
+  archive: California Department of Health Services, Center for Health Statistics, Sacramento
+  basis: export
+"5187":
+  title: California Death Index, 1905-1939
+  kind: index
+  archive: California Department of Health and Welfare
+  series: California Vital Records, by way of Vitalsearch
+  basis: public
+  checked: https://pcad.lib.washington.edu/link/6552
+"5180":
+  title: California Death Index, 1940-1997
+  kind: index
+  archive: California Department of Health Services, Center for Health Statistics, Sacramento
+  basis: export
+"5186":
+  title: California Marriage Index, 1949-1959
+  kind: index
+  archive: California Department of Health and Welfare
+  series: California Vital Records, by way of Vitalsearch
+  basis: public
+  checked: https://search.ancestry.com/search/db.aspx?dbid=5186
+"61460":
+  title: California County Birth, Marriage, and Death Records, 1849-1980
+  kind: record
+  archive: California Department of Public Health
+  series: Digital images, by way of Vitalsearch
+  basis: export
+"8839":
+  title: California State Court Naturalization Records, 1850-1986
+  kind: record
+  archive: California State Archives, Sacramento
+  basis: export
+
+# ---------- Other states ----------
+"4383":
+  title: Arkansas Marriages, 1851-1900
+  kind: index
+  archive: Washington County court records, Fayetteville, Arkansas
+  basis: public
+  checked: https://accessgenealogy.com/ancestry/4383.htm
+  note: The archive differs by county. Yours is one marriage, in Washington County (John H. Blevins, 1887).
+"4711":
+  title: Iowa Cemetery Records
+  kind: index
+  archive: Works Project Administration, Graves Registration Project
+  basis: export
+"8788":
+  title: Kentucky Birth Index, 1911-1999
+  kind: index
+  archive: Kentucky Department for Libraries and Archives, Frankfort
+  basis: export
+"3553":
+  title: Massachusetts Census, 1790-1890
+  kind: index
+  series: Compiled by Accelerated Indexing Systems from microfilmed census schedules and substitutes
+  basis: export
+  note: Yours is one entry, for Richard Kemball in 1635, which is earlier than any census.
+  todo: Find the colonial list this 1635 entry came from.
+"4296":
+  title: Massachusetts Applications of Freemen, 1630-91
+  kind: publication
+  series: Lucius R. Paige, List of Freemen of Massachusetts (Boston, New England Historical and Genealogical Society, 1849)
+  basis: export
+"4824":
+  title: Rehoboth, Massachusetts, Vital Records, 1642-1896
+  kind: publication
+  series: James N. Arnold, Vital Record of Rehoboth, 1642-1896 (Providence, Narragansett Historical Publishing, 1897)
+  basis: export
+"28809":
+  title: Spotsylvania County Records, 1721-1800
+  kind: publication
+  series: Transcriptions from the original files at the County Court House, Spotsylvania County, Virginia
+  basis: export
+  todo: Add the book's editor and publisher, which the export leaves out.
+
+# ---------- Canada ----------
+"1570":
+  title: 1861 Census of Canada
+  kind: record
+  archive: Library and Archives Canada, Ottawa
+  series: Census Returns for 1861
+  basis: export
+"1091":
+  title: Quebec Vital and Church Records (Drouin Collection), 1621-1967
+  kind: record
+  archive: Institut Généalogique Drouin, Montreal
+  series: Drouin Collection, compiled by Gabriel Drouin
+  basis: export
+"61062":
+  title: Quebec Notarial Records, 1637-1935
+  kind: record
+  archive: Bibliothèque et Archives nationales du Québec, Montreal
+  basis: export
+
+# ---------- Compilations: no single archive ----------
+"3599":
+  title: American Genealogical-Biographical Index (AGBI)
+  kind: compilation
+  archive: Godfrey Memorial Library, Middletown, Connecticut
+  basis: export
+"7486":
+  title: Passenger and Immigration Lists Index, 1500s-1900s
+  kind: compilation
+  series: P. William Filby, editor (Farmington Hills, Michigan, Gale Research, 2009)
+  basis: export
+"7545":
+  title: United States Obituary Collection
+  kind: publication
+  basis: export
+  note: The newspaper differs for each entry, so use the one named in the citation.
+"7249":
+  title: Millennium File
+  kind: compilation
+  archive: Heritage Consulting, Salt Lake City
+  basis: export
+"4725":
+  title: Family Data Collection - Individual Records
+  kind: compilation
+  series: Edmund West, compiler
+  basis: public
+  checked: https://wikitree.com/wiki/Space:Family_Data_Collection_-_Individual_Records
+  note: Gathered for genetic research, without sources for each fact.
+"5769":
+  title: Family Data Collection - Births
+  kind: compilation
+  series: Edmund West, compiler
+  basis: public
+  checked: https://www.werelate.org/wiki/Source:Edmund_West._Family_Data_Collection_-_Births
+  note: Gathered for genetic research, without sources for each fact.
+"7836":
+  title: U.S. and International Marriage Records, 1560-1900
+  kind: compilation
+  series: Yates Publishing
+  basis: public
+  checked: https://www.werelate.org/wiki/Source:U.S._and_International_Marriage_Records%2C_1560-1900
+  note: Despite the title, drawn from family group sheets and databases, not marriage registers.
+
+# ---------- Other people's trees ----------
+"62476":
+  title: Geneanet Community Trees Index
+  kind: member
+  basis: export
+"1030":
+  title: Ancestry Family Trees
+  kind: member
+  basis: export
+  skip: true

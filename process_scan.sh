@@ -29,7 +29,7 @@ shift $((OPTIND -1))
 
 scan_dir=$1
 base_source_dir=scans
-base_content_dir=content/scans
+base_content_dir=content/genealogy/scanned
 orig_dir=$PWD
 
 if [ -z "$scan_dir" ]; then

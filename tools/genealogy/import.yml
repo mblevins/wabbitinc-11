@@ -1,0 +1,9 @@
+# Settings for the Ancestry import.
+
+# The same person twice in the Ancestry tree: left is ignored in favour of right.
+# Remove a line once the two are merged on Ancestry.
+duplicates:
+  "@I451437811@": "@I441607159@"   # Thomas Gamlin
+
+# Ancestry records you never want a public-source file for, as "collection:record".
+ignore_records: []

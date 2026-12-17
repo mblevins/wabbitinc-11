@@ -4,10 +4,30 @@ const eleventyNavigation = {
 	order: 4
 };
 ---
-<h1>Genealogy Scans</h1>
+{% from "genealogy/macros.njk" import personLink %}
+<h1>Genealogy</h1>
+
+<h2>People</h2>
+<ul class="postlist">
+{%- for p in genealogy.peopleList %}
+	<li class="postlist-item">{{ personLink(genealogy.ref(p.id)) }}</li>
+{%- endfor %}
+</ul>
+
+<h2>Scanned</h2>
 
 The following are scans from Gamlin/Foster Archives (boxes of papers passed around the family). Each post below is a collection of scans, 
 and a <a href="https://www.handwritingocr.com">transcription</a> if it was text.
 
-{% set postslist = collections.Genealogy %}
+{% set postslist = collections.GenealogyScans %}
 {% include "scanlist.njk" %}
+
+<h2>Public sources</h2>
+
+Census pages, registers and other public records, with what each one says about the family.
+
+<ul class="postlist">
+{%- for s in genealogy.recordList %}
+	<li class="postlist-item"><a href="{{ s.url }}" class="postlist-link">{{ s.title }}</a></li>
+{%- endfor %}
+</ul>

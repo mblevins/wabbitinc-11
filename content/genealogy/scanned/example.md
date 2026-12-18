@@ -14,6 +14,11 @@ author: Jane Example            # Who wrote or made it, if known
 
 # Optional. People who cite this scan are listed on its page anyway, so this is
 # only for others, or to say something about them.
+# To keep the transcription or pictures off the page, for example while waiting for
+# permission from whoever holds the copyright. The files are kept, so it's easy to undo.
+# hide_transcription: true
+# hide_images: true
+
 people:
   - person: example             # The file name in persons/
     note: Wrote this letter

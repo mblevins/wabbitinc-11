@@ -27,12 +27,12 @@ layout: layouts/base.njk
 </ul>
 {%- endif %}
 
-{%- if source.transcription %}
+{%- if source.transcription and not hide_transcription %}
 <h2>Transcription</h2>
 {{ source.transcription | markdown | safe }}
 {%- endif %}
 
-{%- if source.images %}
+{%- if source.images and not hide_images %}
 <h2>Original Images</h2>
 {{ source.images | markdown | safe }}
 {%- endif %}

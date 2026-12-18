@@ -5,6 +5,8 @@ layout: layouts/base.njk
 {% set source = genealogy.sources[id or page.fileSlug] %}
 <h1>{{ source.title }}</h1>
 
+This is material that was gathered from paid datasource access, like ancestry.com. 
+
 <table class="facts">
 	<tbody>
 		{%- if source.recordDate %}<tr><th scope="row">Date</th><td>{{ source.recordDate }}</td></tr>{% endif %}

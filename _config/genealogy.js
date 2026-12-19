@@ -75,18 +75,16 @@ function readFolder(root, folder, includeDrafts) {
 
 export function load({ root = process.cwd(), includeDrafts = false } = {}) {
 	const archiveFile = path.join(root, DIR, "archives.yml");
-	const ancestryFile = path.join(root, "_data/ancestry.json");
 	return {
 		persons: readFolder(root, "persons", includeDrafts),
 		scanned: readFolder(root, "scanned", includeDrafts),
 		records: readFolder(root, "public-source", includeDrafts),
 		archives: fs.existsSync(archiveFile) ? yaml.load(fs.readFileSync(archiveFile, "utf8")) : {},
-		ancestry: fs.existsSync(ancestryFile) ? JSON.parse(fs.readFileSync(ancestryFile, "utf8")) : { people: {}, families: [] },
 	};
 }
 
 // ---------- Putting it together ----------
-export function buildModel({ persons, scanned, records, archives, ancestry }) {
+export function buildModel({ persons, scanned, records, archives }) {
 	const errors = [];
 	const sources = {}, people = {}, byInput = {};
 
@@ -133,47 +131,42 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 	};
 
 	// People with a Markdown file
-	const byAncestry = {};
 	for (const f of persons) {
 		const d = f.data, who = f.slug;
 		if (d.id && d.id !== f.slug && !d.draft) errors.push(`${who}: the id "${d.id}" doesn't match the file name`);
 		if (people[f.id]) errors.push(`Two people are both called "${f.id}"`);
-		const a = d.ancestry_id ? ancestry.people[d.ancestry_id] : null;
-		if (d.ancestry_id && !a) errors.push(`${who}: ${d.ancestry_id} isn't in the imported data. Run the import again.`);
-		if (d.ancestry_id) byAncestry[d.ancestry_id] = f.id;
 		const local = (d.facts ?? []).map((x) => localFact(x, who)).filter(Boolean);
-		people[f.id] = { id: f.id, url: `/Genealogy/persons/${f.slug}/`, name: d.name, plain: plainName(d.name), nickname: d.nickname, sex: d.sex, ancestryId: d.ancestry_id,
-			data: d, input: f.input, localFacts: local, facts: mergeFacts([...(a?.facts ?? []), ...local]),
-			extraCites: (a?.sources ?? []).map((id) => ({ id, page: "" })), otherTrees: !!a?.otherTrees,
+		people[f.id] = { id: f.id, url: `/Genealogy/persons/${f.slug}/`, name: d.name, plain: plainName(d.name), nickname: d.nickname, sex: d.sex,
+			data: d, input: f.input, localFacts: local, facts: mergeFacts(local),
+			// other_sources: cited for the person but not for any one fact
+			extraCites: (d.other_sources ?? []).map((id) => ({ id, page: "" })),
 			questioned: Object.fromEntries((d.questioned_sources ?? []).map((q) => { checkCite({ id: q.source }, who); return [q.source, q.reason]; })),
 			aka: (d.also_known_as ?? []).map((x) => ({ name: x.name, plain: plainName(x.name), type: x.type, cites: (x.sources ?? []).map((s) => checkCite(parseCite(s), who)) })) };
 	}
 
-	// A reference can be a person file, an Ancestry ID, or simply a name.
-	const key = (r) => byAncestry[r] ?? r;
+	// A reference can be a person file or simply a name.
+	const key = (r) => r;
 	const bare = {};
 	function ref(r, who = "") {
-		const k = key(r), p = people[k], a = ancestry.people[k];
-		if (!p && !a) {
+		const k = key(r), p = people[k];
+		if (!p) {
 			if (/\s/.test(String(r))) return (bare[r] ??= { key: r, name: r, plain: plainName(r) });
 			errors.push(`${who}: unknown person "${r}"`); return null;
 		}
-		const facts = p?.facts ?? a.facts, date = (t) => facts.find((f) => f.tag === t)?.date;
+		const facts = p.facts, date = (t) => facts.find((f) => f.tag === t)?.date;
 		const y = (d) => d ? (/^ABT/.test(d) ? "about " : "") + (yearOf(d) || "?") : "?";
 		const b = date("BIRT"), dd = date("DEAT");
-		return { key: k, name: p?.name ?? a.name, plain: plainName(p?.name ?? a.name), sex: p?.sex ?? a.sex, url: p?.url, born: b, died: dd, years: b || dd ? `${y(b)}–${y(dd)}` : "" };
+		return { key: k, name: p.name, plain: plainName(p.name), sex: p.sex, url: p.url, born: b, died: dd, years: b || dd ? `${y(b)}–${y(dd)}` : "" };
 	}
 
 	// Families
 	const families = new Map(), famKey = (a, b) => [a, b].sort().join("+");
-	for (const f of ancestry.families) {
-		const h = f.husband && key(f.husband), w = f.wife && key(f.wife);
-		families.set(famKey(h, w), { husband: h, wife: w, children: f.children.map(key), ancestryFacts: f.facts, localFacts: [] });
-	}
 	for (const p of Object.values(people)) for (const m of p.data.marriages ?? []) {
 		const s = key(m.spouse); ref(s, p.id);
 		const k = famKey(p.id, s);
-		if (!families.has(k)) families.set(k, { husband: p.sex === "F" ? s : p.id, wife: p.sex === "F" ? p.id : s, children: [], ancestryFacts: [], localFacts: [] });
+		if (!families.has(k)) families.set(k, { husband: p.sex === "F" ? s : p.id, wife: p.sex === "F" ? p.id : s, children: [], localFacts: [] });
+		// A spouse with no date, place or source just links the two
+		if (m.date == null && m.place == null && !m.sources?.length) continue;
 		const fact = localFact({ ...m, type: "marriage" }, p.id);
 		if (fact) families.get(k).localFacts.push(fact);
 	}
@@ -181,13 +174,13 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		const pair = p.data.parents.map(key); pair.forEach((x) => ref(x, p.id));
 		const k = famKey(pair[0], pair[1]);
 		if (!families.has(k)) {
-			const firstIsWife = (people[pair[0]]?.sex ?? ancestry.people[pair[0]]?.sex) === "F";
-			families.set(k, { husband: pair[firstIsWife ? 1 : 0], wife: pair[firstIsWife ? 0 : 1], children: [], ancestryFacts: [], localFacts: [] });
+			const firstIsWife = people[pair[0]]?.sex === "F";
+			families.set(k, { husband: pair[firstIsWife ? 1 : 0], wife: pair[firstIsWife ? 0 : 1], children: [], localFacts: [] });
 		}
 		const fam = families.get(k);
 		if (!fam.children.includes(p.id)) fam.children.push(p.id);
 	}
-	for (const f of families.values()) f.facts = mergeFacts([...f.ancestryFacts, ...f.localFacts]);
+	for (const f of families.values()) f.facts = mergeFacts(f.localFacts);
 
 	// Numbered citations, in the order they appear on the page
 	const usedFor = {};
@@ -202,7 +195,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 	function findDiscrepancies(p, marriages, n) {
 		const found = [];
 		const says = Object.values(sources).filter((s) => s.type === "public" && !p.questioned[s.id]).flatMap((s) =>
-			s.listed.filter((e) => e.person === p.id || (e.ancestry_id && byAncestry[e.ancestry_id] === p.id)).map((e) => ({ id: s.id, e })));
+			s.listed.filter((e) => e.person === p.id).map((e) => ({ id: s.id, e })));
 		const compare = (about, label, facts, part, field, same, sameAsRecord) => {
 			const values = [];
 			const add = (text, cites, agree) => {
@@ -272,7 +265,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		p.sources = sourceList(n, p.questioned);
 	}
 
-	const SKIP = new Set(["person", "name", "ancestry_id", "ancestry_record", "note", "disregard"]);
+	const SKIP = new Set(["person", "name", "note", "disregard"]);
 	for (const s of Object.values(sources)) {
 		const n = numberer();
 		bodyCites(s.body).forEach((c) => n.add(checkCite(c, s.id)));
@@ -280,7 +273,7 @@ export function buildModel({ persons, scanned, records, archives, ancestry }) {
 		byInput[s.input] = { numbers: n.numbers };
 		s.people = s.listed.map((x) => {
 			const e = typeof x === "string" ? { person: x } : x;
-			const known = e.person ?? (byAncestry[e.ancestry_id] || null);
+			const known = e.person ?? null;
 			const r = known ? ref(known, s.id) : { plain: plainName(e.name) };
 			return { ref: r, note: e.note, fields: Object.entries(e).filter(([k, v]) => !SKIP.has(k) && v != null && v !== "").map(([k, v]) => ({ label: humanize(k), disregarded: e.disregard?.[k], value: v instanceof Date ? v.toISOString().slice(0, 10) : v })) };
 		});

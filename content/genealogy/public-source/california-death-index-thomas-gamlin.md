@@ -1,14 +1,11 @@
 ---
-title: "California Death Index, 1905-1939: Thomas Gamlin"
-collection: "5187"   # California Death Index, 1905-1939
-record_date: "7 Apr 1933"
+# Made from the RootsMagic GEDCOM. The import never changes this file once it exists,
+# so it's safe to add notes and `disregard`s.
+title: California, Death Index, Thomas Gamlin
+collection: California, U.S., Death Index, 1905-1939
+record_date: 7 APR 1933
+place: Auburn, Placer County, California, United States of America
 people:
   - person: thomas-gamlin-1849
-    born: about 1850
-    died: "7 Apr 1933"
-    age_at_death: 83
-    death_place: Placer, California, USA
-    ancestry_record: "27394"
+rootsmagic_citation: a5a8e6cf04f8
 ---
-
-This is an index entry, not the death certificate.

@@ -1,18 +1,18 @@
 ---
-title: "1920 Census, Junction, Placer, California"
-collection: "6061"   # 1920 United States Federal Census
-record_date: 1920
+# Made from the RootsMagic GEDCOM. The import never changes this file once it exists,
+# so it's safe to add notes and `disregard`s.
+title: 1920 Census, Junction, Placer, California
+collection: 1920 United States Federal Census
+record_date: '1920'
 place: Junction, Placer, California
 citation:
-  roll: 124
-  page: "7A"
-  enumeration_district: 73
+  roll: T625_124
+  page: 7A
+  enumeration_district: '73'
 people:
   - person: israel-gamlin-1892
-    born: about 1893
+    born: abt 1893
     birthplace: Massachusetts
-    disregard:
-      birthplace: This was likely where his father came from (not born)
     residence: Junction, Placer, California
-    ancestry_record: "5598059"
+rootsmagic_citation: f8b67a57e657
 ---

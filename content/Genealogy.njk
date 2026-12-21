@@ -19,17 +19,7 @@ This contains a list of people researched at sites like ancestry.com, as well as
 <h2>Scanned</h2>
 
 The following are scans from Gamlin/Foster Archives (boxes of papers passed around the family). Each post below is a collection of scans, 
-and a <a href="https://www.handwritingocr.com">transcription</a> if it was text.
+and a transcription if it was text, made by <a href="https://claude.com">Claude</a> or, for the older ones, <a href="https://www.handwritingocr.com">Handwriting OCR</a>.
 
 {% set postslist = collections.GenealogyScans %}
 {% include "scanlist.njk" %}
-
-<h2>Public sources</h2>
-
-Census pages, registers and other public records, with what each one says about the family.
-
-<ul class="postlist">
-{%- for s in genealogy.recordList %}
-	<li class="postlist-item"><a href="{{ s.url }}" class="postlist-link">{{ s.title }}</a></li>
-{%- endfor %}
-</ul>

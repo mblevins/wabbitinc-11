@@ -1,0 +1,283 @@
+# Possible facts from this scan, for review. Covers everyone in the notes.
+#
+# include:  no        left out of the GEDCOM (the default)
+#           yes       goes into the next temporary GEDCOM
+#           imported  already went into RootsMagic; never added again
+# Edit any value you like, or add entries of your own (give each a new id).
+#
+# This file is all that's needed to make the GEDCOM: genealogy/bin/facts-to-gedcom.mjs reads nothing else.
+#
+# source:     becomes the source in RootsMagic, with its "Ancestry Record" template: author, title, url (Publish Place),
+#             publisher, and published (Publish Date) if known
+# people:     everyone the entries are about who is already in RootsMagic, by any short name. rootsmagic_uid is their _UID in the export
+# person:     a name from people, or "new: Given /Surname/" for someone not in RootsMagic
+# type:       birth, baptism, death, burial, residence, event (needs a title), marriage (needs a spouse),
+#             name (another name for the person), parents (needs father and mother)
+# rootsmagic: how this compares with RootsMagic as of the last export (genealogy/staging/gedcoms/Gamlin-Foster.ged, 21 Dec 2026):
+#             new, same (including it only adds this scan as another citation), or differs, with what RootsMagic has
+#
+# Quotes are copied from transcription.md, which was read from the pictures. Letters in [square brackets]
+# are missing at the edge of the photocopy and were filled in.
+#
+# The Israel Gamlin here is Thomas's older brother, not Thomas's son Israel (born 1892).
+
+scan: scan26082602
+source:
+  author: Gamlin-Foster family paper
+  title: Hand Written Notes about Thomas Gamlin
+  url: https://scans.wabbitinc.com/scan26082602/index.html
+  publisher: Wabbitinc Archives
+  note: >
+    Three handwritten pages on the life of Thomas Gamlin. The writer isn't named.
+
+people:
+  thomas-gamlin-1849:
+    name: Thomas /Gamlin/
+    sex: M
+    rootsmagic_uid: 00ECDD5D73FDF111822A3E5790F31702758F
+  turrenne-pursell-1855:
+    name: Turrenne Lelia /Pursell/
+    sex: F
+    rootsmagic_uid: C6B15A9A8DFDF111822A3E5790F31702D4A1
+
+facts:
+
+  # ---------- Thomas ----------
+
+  - id: f01
+    include: no
+    person: "thomas-gamlin-1849"
+    type: birth
+    date: 21 JUL 1849
+    place: St. Francis, Quebec, Canada
+    page: 1
+    quote: "Thomas Gamlin was born [inserted: July 21st 1849] in Canada, [in pencil: 7-21-1849] at St Francis, near Big Lake, Province of Quebec."
+    rootsmagic: "differs: RootsMagic has about 1850 in \"Canada French\", with no source"
+    note: "The date was added above the line. The Perrin notes (scan26082601) give the same date, \"near Big Lake\"."
+
+  - id: f02
+    include: no
+    person: "thomas-gamlin-1849"
+    type: parents
+    father: "new: Thomas J /Gamlin/"
+    mother: "new: Matilda /Do Plaze/"
+    page: 1
+    quote: "He was the son of of Thomas J [struck: Israel] Gamlin born in Canada in 1818. Died in 1884 and Matilda Do Plaze Gamlin, born in Canada in 1824"
+    rootsmagic: "new (RootsMagic has no parents for him)"
+
+  - id: f03
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Moved to Vermont
+    date: 1857
+    place: Vermont, USA
+    page: 1
+    quote: "When Thomas Jr was 8 years of age the family moved to Vermont, [in pencil: 1857] U.S.A[.]"
+    rootsmagic: "new"
+    note: "The year is a pencil note, which agrees with his age (8). The Perrin notes (scan26082601) say he was 9."
+
+  - id: f04
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Came to California by train
+    date: 1869
+    place: Sacramento, California, USA
+    page: 2
+    quote: "In 1869 Thomas set out for California. He came on the first through train from the eastern to the West coast. He left the train at Sacramento, and came on into the San Joaquin Valley by stage coach."
+    rootsmagic: "new. Also f03 in facts-26082601.yml, marked to import"
+
+  - id: f05
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Arrived at Kingston
+    date: 1869
+    place: Kingston, California, USA
+    page: 2
+    quote: "He landed at Kingston on the south bank of the Kings River, crossing over by ferry boat."
+    rootsmagic: "new"
+    note: "The year is from the start of the paragraph."
+
+  - id: f06
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Helped build the Spangler house
+    place: Mussel Slough, California, USA
+    page: 2
+    quote: "he helpe[d] at building the Spangler house on the Mussel Slough"
+    rootsmagic: "new"
+    note: "No date. It was soon after he arrived in 1869."
+    sort: 1869
+
+  - id: f07
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Worked at the Geisler Hotel
+    place: Kingston, California, USA
+    page: 3
+    quote: "In the fall the brothers returned to Kingston. Thomas worked at the Geisler Hotel through the winter."
+    rootsmagic: "new"
+    note: "No year is given. It was after he worked at the saw mill with his brother Israel."
+    sort: 1870
+
+  - id: f08
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Hauled the lumber for the first house in Lemoore
+    place: Lemoore, Kings, California, USA
+    page: 3
+    quote: "For them he hauled the first load of lumber that went into the building of the first hous[e] in Lemoore."
+    rootsmagic: "new"
+    note: "No year is given. The county was added; Lemoore was in Tulare County then."
+    sort: 1871
+
+  - id: f09
+    include: no
+    person: "thomas-gamlin-1849"
+    type: marriage
+    spouse: turrenne-pursell-1855
+    date: 22 DEC 1872
+    page: 3
+    quote: "He met Turenne L. Pursell and they were wed Dec 22, 1872[.] 14 children were born to them. Eight are still living."
+    rootsmagic: "new (RootsMagic has them as a couple, with no marriage date)"
+    note: "No place is given. Lizzie McGee's article (scan26082701) has the same date. The Perrin notes (scan26082601) say 23 Dec 1872."
+
+  - id: f10
+    include: no
+    person: "thomas-gamlin-1849"
+    type: death
+    date: 7 APR 1933
+    page: 3
+    quote: "Thomas Apr. 7, 1933 [the last digit is written over]."
+    rootsmagic: "same date (RootsMagic also has Placer, with no source)"
+    note: "The last digit of the year is written over and reads as a 3. The Perrin notes (scan26082601) say 9 April 1933."
+
+  - id: f11
+    include: no
+    person: "thomas-gamlin-1849"
+    type: burial
+    place: Auburn Cemetery, Auburn, Placer, California, USA
+    page: 3
+    quote: "They are both buried in the Auburn Cemetary Placer Co. California."
+    rootsmagic: "new"
+
+  # ---------- Turrenne ----------
+
+  - id: f12
+    include: no
+    person: "turrenne-pursell-1855"
+    type: death
+    date: 2 SEP 1923
+    page: 3
+    quote: "Turenne passed away, Sept 2 - 1923"
+    rootsmagic: "differs: RootsMagic has 1 Sep 1922 in Applegate, with no source"
+    note: "The Perrin notes (scan26082601) say 2 Sept 1922, a year earlier."
+
+  - id: f13
+    include: no
+    person: "turrenne-pursell-1855"
+    type: burial
+    place: Auburn Cemetery, Auburn, Placer, California, USA
+    page: 3
+    quote: "They are both buried in the Auburn Cemetary Placer Co. California."
+    rootsmagic: "new"
+
+  # ---------- Thomas's parents and brother ----------
+
+  - id: f14
+    include: no
+    person: "new: Thomas J /Gamlin/"
+    type: birth
+    sex: M
+    date: 1818
+    place: Canada
+    page: 1
+    quote: "Thomas J [struck: Israel] Gamlin born in Canada in 1818."
+    rootsmagic: "new"
+    note: "The page first had \"Israel\" as his middle name, struck out and replaced with J."
+
+  - id: f15
+    include: no
+    person: "new: Thomas J /Gamlin/"
+    type: death
+    sex: M
+    date: 1884
+    page: 1
+    quote: "Thomas J [struck: Israel] Gamlin born in Canada in 1818. Died in 1884"
+    rootsmagic: "new"
+
+  - id: f16
+    include: no
+    person: "new: Thomas J /Gamlin/"
+    type: event
+    title: Served in the Civil War
+    sex: M
+    page: 1
+    quote: "The father Thomas Sr, and an older son Israel, entered the army [struck: between] [struck: to fight sid] and fought side by side in the Civil War between the States."
+    rootsmagic: "new"
+    note: "No dates are given. The war records the notes mention are not with these pages."
+    sort: 1863
+
+  - id: f17
+    include: no
+    person: "new: Matilda /Do Plaze/"
+    type: birth
+    sex: F
+    date: 1824
+    place: Canada
+    page: 1
+    quote: "Matilda Do Plaze Gamlin, born in Canada in 1824 [the 2 is written over]."
+    rootsmagic: "new"
+    note: "The 2 in 1824 is written over. Her surname is written \"Do Plaze\"."
+
+  - id: f18
+    include: no
+    person: "new: Matilda /Do Plaze/"
+    type: death
+    sex: F
+    date: 1870
+    page: 1
+    quote: "Matilda Do Plaze Gamlin, born in Canada in 1824 [the 2 is written over]. Died in 1870."
+    rootsmagic: "new"
+
+  - id: f19
+    include: no
+    person: "new: Israel /Gamlin/"
+    type: parents
+    father: "new: Thomas J /Gamlin/"
+    mother: "new: Matilda /Do Plaze/"
+    sex: M
+    page: 1
+    quote: "The father Thomas Sr, and an older son Israel"
+    rootsmagic: "new"
+    note: "His mother is taken to be Matilda; the notes only name his father."
+
+  - id: f20
+    include: no
+    person: "new: Israel /Gamlin/"
+    type: event
+    title: Served in the Civil War
+    sex: M
+    page: 1
+    quote: "The father Thomas Sr, and an older son Israel, entered the army [struck: between] [struck: to fight sid] and fought side by side in the Civil War between the States."
+    rootsmagic: "new"
+    note: "No dates are given."
+    sort: 1863
+
+  - id: f21
+    include: no
+    person: "new: Israel /Gamlin/"
+    type: event
+    title: Came to California
+    sex: M
+    date: 1867
+    place: California, USA
+    page: 2
+    quote: "He had expected to find his brother Israel [in pencil: 1867] who had [struck: preceded him] come earlier to California at Kingston."
+    rootsmagic: "new"
+    note: "The year is a pencil note. Lizzie McGee's article (scan26082701) also says 1867."

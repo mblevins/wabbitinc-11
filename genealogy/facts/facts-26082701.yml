@@ -1,0 +1,247 @@
+# Possible facts from this scan, for review. Covers the Gamlin and Pursell families.
+#
+# include:  no        left out of the GEDCOM (the default)
+#           yes       goes into the next temporary GEDCOM
+#           imported  already went into RootsMagic; never added again
+# Edit any value you like, or add entries of your own (give each a new id).
+#
+# This file is all that's needed to make the GEDCOM: genealogy/bin/facts-to-gedcom.mjs reads nothing else.
+#
+# source:     becomes the source in RootsMagic, with its "Ancestry Record" template: author, title, url (Publish Place),
+#             publisher, and published (Publish Date) if known
+# people:     everyone the entries are about who is already in RootsMagic, by any short name. rootsmagic_uid is their _UID in the export
+# person:     a name from people, or "new: Given /Surname/" for someone not in RootsMagic
+# type:       birth, baptism, death, burial, residence, event (needs a title), marriage (needs a spouse),
+#             name (another name for the person), parents (needs father and mother)
+# rootsmagic: how this compares with RootsMagic as of the last export (genealogy/staging/gedcoms/Gamlin-Foster.ged, 21 Dec 2026):
+#             new, same (including it only adds this scan as another citation), or differs, with what RootsMagic has
+#
+# Quotes are copied from transcription.md, which was read from the pictures.
+#
+# There are two Israel Gamlins: Thomas's brother, who took the claim, and Thomas's son (born 1892), "Young Israel".
+
+scan: scan26082701
+source:
+  author: Lizzie Gamlin McGee
+  title: Newspaper Article from Lizzie McGee
+  url: https://scans.wabbitinc.com/scan26082701/index.html
+  publisher: Wabbitinc Archives
+  note: >
+    "The Story Of The General Grant Tree And The Gamlin Cabin", a printed article from a talk by Lizzie Gamlin McGee in September 1951. The publication isn't named.
+
+people:
+  thomas-gamlin-1849:
+    name: Thomas /Gamlin/
+    sex: M
+    rootsmagic_uid: 00ECDD5D73FDF111822A3E5790F31702758F
+  turrenne-pursell-1855:
+    name: Turrenne Lelia /Pursell/
+    sex: F
+    rootsmagic_uid: C6B15A9A8DFDF111822A3E5790F31702D4A1
+  israel-gamlin-1892:
+    name: Israel /Gamlin/
+    sex: M
+    rootsmagic_uid: EE8DEBC6E5FCF111822A3E5790F31702EC44
+
+facts:
+
+  # ---------- Thomas ----------
+
+  - id: f01
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Came from Vermont
+    date: 1869
+    page: 1
+    quote: "Israel's brother, Thomas Gamlin, had come on from Vermont in 1869."
+    rootsmagic: "new. Also f03 in facts-26082601.yml, marked to import"
+
+  - id: f02
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Built the Gamlin cabin with his brother Israel
+    date: ABT 1872
+    place: General Grant Grove, Tulare, California, USA
+    page: 1
+    quote: "The brothers went to work hewing logs for the Gamlin cabin that sets just above the Grant Tree. When the cabin was finished they moved in"
+    rootsmagic: "new"
+    note: "The year is that of Israel's claim, which came first. The county was added."
+
+  - id: f03
+    include: no
+    person: "thomas-gamlin-1849"
+    type: marriage
+    spouse: turrenne-pursell-1855
+    date: 22 DEC 1872
+    page: 1
+    quote: "Thomas and Turenne were married Dec. 22, 1872. They became my parents."
+    rootsmagic: "new (RootsMagic has them as a couple, with no marriage date)"
+    note: "The other Gamlin notes (scan26082602) have the same date. The Perrin notes (scan26082601) say 23 Dec 1872."
+
+  - id: f04
+    include: no
+    person: "thomas-gamlin-1849"
+    type: event
+    title: Located the original site of the Gamlin cabin
+    date: ABT 1931
+    place: General Grant Grove, Tulare, California, USA
+    page: 2
+    quote: "Thomas Gamlin came up and located the exact spot on which the cabin had been built sixty years before."
+    rootsmagic: "new"
+    note: "The article gives no year for this, but the log raising that followed was in 1931. The county was added."
+
+  # ---------- Israel, the son of Thomas ----------
+
+  - id: f05
+    include: no
+    person: "israel-gamlin-1892"
+    type: event
+    title: Helped rebuild the Gamlin cabin
+    date: 1931
+    place: General Grant Grove, Tulare, California, USA
+    page: 2
+    quote: "Young Israel Gamlin and his brother Arley, sons of Thomas Gamlin, helped reraise the old cabin."
+    rootsmagic: "new"
+    note: "The county was added."
+
+  # ---------- Israel, the brother of Thomas ----------
+
+  - id: f06
+    include: no
+    person: "new: Israel /Gamlin/"
+    type: event
+    title: Arrived in Tulare County
+    sex: M
+    date: 1867
+    place: Tulare, California, USA
+    page: 1
+    quote: "Israel Gamlin, who had arrived in Tulare County in 1867"
+    rootsmagic: "new"
+
+  - id: f07
+    include: no
+    person: "new: Israel /Gamlin/"
+    type: event
+    title: Took a squatter's claim to the Grant Grove
+    sex: M
+    date: 1872
+    place: General Grant Grove, Tulare, California, USA
+    page: 1
+    quote: "In 1872 Israel Gamlin, who had arrived in Tulare County in 1867 first saw the trees while working at the Thomas sawmill. He took a Squatters claim under an existing law at that time. His claim took in the Grant grove of trees."
+    rootsmagic: "new"
+    note: "The county was added."
+
+  - id: f08
+    include: no
+    person: "new: Israel /Gamlin/"
+    type: event
+    title: Gave up his claim to the Grant Grove
+    sex: M
+    date: AFT 1874
+    place: General Grant Grove, Tulare, California, USA
+    page: 1
+    quote: "He dropped his claim priority, but the on-the-spot agreement made far from the seat of government at Washington was never ratified by Congress."
+    rootsmagic: "new"
+    note: "The article puts this after the survey of \"about 1874\". The county was added."
+
+  - id: f09
+    include: no
+    person: "new: Israel /Gamlin/"
+    type: residence
+    sex: M
+    place: Idaho, USA
+    page: 1
+    quote: "After a time Israel went to the timberlands in Idaho, to start in all over again."
+    rootsmagic: "new"
+    note: "No date is given."
+    sort: 1876
+
+  # ---------- Lizzie and Arley, children of Thomas and Turrenne ----------
+
+  - id: f10
+    include: no
+    person: "new: Lizzie /Gamlin/"
+    type: parents
+    father: "thomas-gamlin-1849"
+    mother: "turrenne-pursell-1855"
+    sex: F
+    page: 1
+    quote: "Thomas and Turenne were married Dec. 22, 1872. They became my parents."
+    rootsmagic: "new"
+
+  - id: f11
+    include: no
+    person: "new: Lizzie /Gamlin/"
+    type: birth
+    sex: F
+    date: ABT 1874
+    page: 3
+    quote: "And now tonight, at the age of 77"
+    rootsmagic: "new"
+    note: "Worked out from her age when she gave the talk in September 1951. She also says she was eleven in the summer of 1885."
+
+  - id: f12
+    include: no
+    person: "new: Lizzie /Gamlin/"
+    type: name
+    name: Lizzie /McGee/
+    name_type: married
+    sex: F
+    page: 1
+    quote: "By Lizzie Gamlin McGee, Dunlap, California"
+    rootsmagic: "new"
+    note: "Her married name."
+
+  - id: f13
+    include: no
+    person: "new: Lizzie /Gamlin/"
+    type: residence
+    sex: F
+    date: 1951
+    place: Dunlap, Fresno, California, USA
+    page: 1
+    quote: "By Lizzie Gamlin McGee, Dunlap, California"
+    rootsmagic: "new"
+    note: "The year is that of the talk. The county was added."
+
+  - id: f14
+    include: no
+    person: "new: Arley /Gamlin/"
+    type: parents
+    father: "thomas-gamlin-1849"
+    mother: "turrenne-pursell-1855"
+    sex: M
+    page: 2
+    quote: "Young Israel Gamlin and his brother Arley, sons of Thomas Gamlin"
+    rootsmagic: "new"
+    note: "The article names only Thomas here. Turrenne was his only wife that these papers mention."
+
+  - id: f15
+    include: no
+    person: "new: Arley /Gamlin/"
+    type: event
+    title: Helped rebuild the Gamlin cabin
+    sex: M
+    date: 1931
+    place: General Grant Grove, Tulare, California, USA
+    page: 2
+    quote: "Young Israel Gamlin and his brother Arley, sons of Thomas Gamlin, helped reraise the old cabin."
+    rootsmagic: "new"
+    note: "The county was added."
+
+  # ---------- James Pursell ----------
+
+  - id: f16
+    include: no
+    person: "new: James /Pursell/"
+    type: event
+    title: Took a claim near Big Stump
+    sex: M
+    place: Big Stump, California, USA
+    page: 1
+    quote: "James Pursell, an early Mussel Slough pioneer (Hanford) took a claim on land around where Big Stump Checking Station now is. He had a large family."
+    rootsmagic: "new"
+    note: "No date is given; it was before Thomas and Turrenne married in 1872. The article doesn't say how he was related to her, but the Perrin notes (scan26082601) name her father as James Pursell."
+    sort: 1871

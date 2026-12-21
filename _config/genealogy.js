@@ -23,9 +23,9 @@ export const yearOf = (d) => Number(String(d ?? "").match(/\b\d{4}\b/)?.[0] ?? 0
 export const niceDate = (d) => String(d ?? "").replace(/^FROM (\d+) TO (\d+)$/, "$1–$2").replace(/^ABT /, "about ").replace(/^BEF /, "before ").replace(/^AFT /, "after ")
 	.replace(/\b([A-Z])([A-Z]{2})\b/g, (_, a, b) => a + b.toLowerCase());
 const citeKey = (c) => `${c.id}|${c.page ?? ""}`;
-export const parseCite = (s) => { const m = String(s).trim().match(/^(\S+)\s*([\s\S]*)$/); return { id: m?.[1] ?? "", page: m?.[2] ?? "" }; };
+// A citation is a scan and a page, "scan26082601 p. 10", or { source, page } for a source named in RootsMagic.
+export const parseCite = (s) => { if (s && typeof s === "object") return { id: s.source, page: s.page ?? "", public: true }; const m = String(s).trim().match(/^(\S+)\s*([\s\S]*)$/); return { id: m?.[1] ?? "", page: m?.[2] ?? "" }; };
 const bodyCites = (body) => [...body.matchAll(/\[@([^\]]+)\]/g)].map((m) => parseCite(m[1]));
-const humanize = (k) => { const s = k.replace(/_/g, " "); return s[0].toUpperCase() + s.slice(1); };
 
 // Do two dates fit together? "Jun 1971" fits "22 Jun 1971", and "about 1851" fits 1849.
 const APPROX_YEARS = 2;
@@ -40,7 +40,6 @@ export function datesAgree(a, b) {
 	return Math.abs(yearOf(x) - yearOf(y)) <= APPROX_YEARS;
 }
 const firstPart = (p) => String(p).split(",")[0].trim().toLowerCase();
-const words = (p) => String(p).toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 3);
 
 // The same date means the same fact, so the sources are joined.
 // A bare year folds into a full date in that year.
@@ -65,7 +64,11 @@ function readFolder(root, folder, includeDrafts) {
 	const files = [];
 	for (const e of fs.readdirSync(base, { withFileTypes: true })) {
 		if (e.isFile() && e.name.endsWith(".md")) files.push({ slug: e.name.slice(0, -3), file: path.join(base, e.name) });
-		else if (e.isDirectory() && fs.existsSync(path.join(base, e.name, "index.md"))) files.push({ slug: e.name, file: path.join(base, e.name, "index.md"), dir: path.join(base, e.name) });
+		else if (e.isDirectory()) {
+			// Scans are index.html, or index.md if they were made with the older process
+			const index = ["index.html", "index.md"].find((n) => fs.existsSync(path.join(base, e.name, n)));
+			if (index) files.push({ slug: e.name, file: path.join(base, e.name, index), dir: path.join(base, e.name) });
+		}
 	}
 	return files.map((f) => {
 		const { data, content } = matter(fs.readFileSync(f.file, "utf8"));
@@ -78,13 +81,12 @@ export function load({ root = process.cwd(), includeDrafts = false } = {}) {
 	return {
 		persons: readFolder(root, "persons", includeDrafts),
 		scanned: readFolder(root, "scanned", includeDrafts),
-		records: readFolder(root, "public-source", includeDrafts),
 		archives: fs.existsSync(archiveFile) ? yaml.load(fs.readFileSync(archiveFile, "utf8")) : {},
 	};
 }
 
 // ---------- Putting it together ----------
-export function buildModel({ persons, scanned, records, archives }) {
+export function buildModel({ persons, scanned, archives }) {
 	const errors = [];
 	const sources = {}, people = {}, byInput = {};
 
@@ -97,28 +99,16 @@ export function buildModel({ persons, scanned, records, archives }) {
 		addSource({ id: f.id, type: "scanned", title: d.title, author: d.author, note: d.source_note, url: d.permalink === false ? null : `/scans/${f.slug}/`,
 			transcription: read("transcription.md"), images: read("images.html"), listed: d.people ?? [], body: f.body, input: f.input });
 	}
-	for (const f of records) {
-		const d = f.data, archive = archives[d.collection];
-		if (!archive) errors.push(`${f.slug}: collection "${d.collection}" is not in archives.yml`);
-		const bits = Object.entries(d.citation ?? {}).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`);
-		addSource({ id: f.id, type: "public", title: d.title, url: `/Genealogy/public-source/${f.slug}/`, externalUrl: d.url, kind: archive?.kind ?? "record", collection: archive?.title,
-			archiveNote: archive?.note, citation: [archive?.archive, archive?.series, ...bits].filter(Boolean).join(", "),
-			archive: archive?.archive, series: archive?.series, details: Object.entries(d.citation ?? {}).map(([k, v]) => ({ label: humanize(k), value: v })),
-			recordDate: d.record_date == null ? null : String(d.record_date), place: d.place, listed: d.people ?? [], body: f.body, input: f.input });
-	}
-
-	// `disregard` always needs a reason, and has to be about something the record says
 	const checkReason = (reason, who, what) => { if (typeof reason !== "string" || !reason.trim()) errors.push(`${who}: say why ${what} is disregarded`); };
-	for (const s of Object.values(sources)) for (const e of s.listed) if (e?.disregard !== undefined) {
-		const who = `${s.id}, ${e.person ?? e.name}`;
-		if (!e.disregard || typeof e.disregard !== "object") { errors.push(`${who}: list the fields to disregard, each with a reason`); continue; }
-		for (const [field, reason] of Object.entries(e.disregard)) {
-			if (e[field] == null || field === "disregard") errors.push(`${who}: can't disregard "${field}", which isn't listed for this person`);
-			checkReason(reason, who, `"${field}"`);
+	const checkCite = (c, who) => {
+		// Census pages and the like have no page of their own. archives.yml says more about some of them.
+		if (c.public && c.id && !sources[c.id]) {
+			const a = archives?.[c.id];
+			addSource({ id: c.id, type: "public", title: a?.title ?? c.id, kind: a?.kind ?? "record", citation: [a?.archive, a?.series].filter(Boolean).join(", "), listed: [], body: "" });
 		}
-	}
-
-	const checkCite = (c, who) => { if (!sources[c.id]) errors.push(`${who}: unknown source "${c.id}"`); return c; };
+		if (!sources[c.id]) errors.push(`${who}: unknown source "${c.id}"`);
+		return c;
+	};
 	const localFact = (f, who) => {
 		const date = normDate(f.date);
 		if (date && !validDate(date)) errors.push(`${who}: can't read the date "${f.date}"`);
@@ -139,7 +129,7 @@ export function buildModel({ persons, scanned, records, archives }) {
 		people[f.id] = { id: f.id, url: `/Genealogy/persons/${f.slug}/`, name: d.name, plain: plainName(d.name), nickname: d.nickname, sex: d.sex,
 			data: d, input: f.input, localFacts: local, facts: mergeFacts(local),
 			// other_sources: cited for the person but not for any one fact
-			extraCites: (d.other_sources ?? []).map((id) => ({ id, page: "" })),
+			extraCites: (d.other_sources ?? []).map((s) => checkCite(parseCite(s), who)),
 			questioned: Object.fromEntries((d.questioned_sources ?? []).map((q) => { checkCite({ id: q.source }, who); return [q.source, q.reason]; })),
 			aka: (d.also_known_as ?? []).map((x) => ({ name: x.name, plain: plainName(x.name), type: x.type, cites: (x.sources ?? []).map((s) => checkCite(parseCite(s), who)) })) };
 	}
@@ -148,6 +138,7 @@ export function buildModel({ persons, scanned, records, archives }) {
 	const key = (r) => r;
 	const bare = {};
 	function ref(r, who = "") {
+		if (r == null) return null; // a family with only one parent recorded
 		const k = key(r), p = people[k];
 		if (!p) {
 			if (/\s/.test(String(r))) return (bare[r] ??= { key: r, name: r, plain: plainName(r) });
@@ -191,12 +182,10 @@ export function buildModel({ persons, scanned, records, archives }) {
 	}
 	const sourceList = (n, questioned = {}) => n.list.map((c, i) => ({ n: i + 1, page: c.page, source: sources[c.id], questioned: questioned[c.id] })).filter((x) => x.source);
 
-	// Where the sources disagree: between facts, and between a fact and what a public record says
+	// Where the sources disagree
 	function findDiscrepancies(p, marriages, n) {
 		const found = [];
-		const says = Object.values(sources).filter((s) => s.type === "public" && !p.questioned[s.id]).flatMap((s) =>
-			s.listed.filter((e) => e.person === p.id).map((e) => ({ id: s.id, e })));
-		const compare = (about, label, facts, part, field, same, sameAsRecord) => {
+		const compare = (about, label, facts, part, same) => {
 			const values = [];
 			const add = (text, cites, agree) => {
 				const v = values.find((x) => agree(x.text, text));
@@ -206,25 +195,18 @@ export function buildModel({ persons, scanned, records, archives }) {
 			for (const f of facts) if (f[part]) add(f[part], f.cites, same);
 			if (part === "place") for (const f of facts) for (const o of f.otherPlaces) add(o.place, o.cites, same);
 			if (!values.length) return;
-			const known = values.map((v) => v.text);
-			for (const { id, e } of field ? says : []) if (e[field] && !known.some((k) => sameAsRecord(k, e[field]))) {
-				// The tree may cite this record for a value the record doesn't give
-				values.forEach((v) => { if (known.includes(v.text)) v.cites = v.cites.filter((c) => c.id !== id); });
-				if (e.disregard?.[field]) continue;
-				add(String(e[field]), [{ id, page: "" }], (a, b) => a === b);
-			}
 			if (values.length > 1) found.push({ about, label, values: values.map((v) => ({ text: part === "date" ? niceDate(v.text) : v.text, numbers: n.addAll(v.cites.filter((c) => !p.questioned[c.id])) })) });
 		};
-		const samePlace = (a, b) => firstPart(a) === firstPart(b), sharesWord = (a, b) => words(b).some((w) => words(a).includes(w));
-		for (const [tag, date, place, dateField, placeField] of [["BIRT", "Date of birth", "Place of birth", "born", "birthplace"], ["BAPM", "Date of baptism", "Place of baptism", "baptized"], ["DEAT", "Date of death", "Place of death", "died", "death_place"], ["BURI", "Date of burial", "Place of burial"]]) {
+		const samePlace = (a, b) => firstPart(a) === firstPart(b);
+		for (const [tag, date, place] of [["BIRT", "Date of birth", "Place of birth"], ["BAPM", "Date of baptism", "Place of baptism"], ["DEAT", "Date of death", "Place of death"], ["BURI", "Date of burial", "Place of burial"]]) {
 			const facts = p.facts.filter((f) => f.tag === tag);
-			compare(tag, date, facts, "date", dateField, datesAgree, datesAgree);
-			compare(tag, place, facts, "place", placeField, samePlace, sharesWord);
+			compare(tag, date, facts, "date", datesAgree);
+			compare(tag, place, facts, "place", samePlace);
 		}
 		for (const f of marriages) {
 			const spouse = ref(f.husband === p.id ? f.wife : f.husband, p.id)?.plain;
-			compare(f, `Marriage to ${spouse}`, f.facts, "date", null, datesAgree);
-			compare(f, `Place of marriage to ${spouse}`, f.facts, "place", null, samePlace);
+			compare(f, `Marriage to ${spouse}`, f.facts, "date", datesAgree);
+			compare(f, `Place of marriage to ${spouse}`, f.facts, "place", samePlace);
 		}
 		return found;
 	}
@@ -265,24 +247,22 @@ export function buildModel({ persons, scanned, records, archives }) {
 		p.sources = sourceList(n, p.questioned);
 	}
 
-	const SKIP = new Set(["person", "name", "note", "disregard"]);
 	for (const s of Object.values(sources)) {
 		const n = numberer();
 		bodyCites(s.body).forEach((c) => n.add(checkCite(c, s.id)));
 		s.sources = sourceList(n);
-		byInput[s.input] = { numbers: n.numbers };
+		if (s.input) byInput[s.input] = { numbers: n.numbers };
 		s.people = s.listed.map((x) => {
 			const e = typeof x === "string" ? { person: x } : x;
 			const known = e.person ?? null;
 			const r = known ? ref(known, s.id) : { plain: plainName(e.name) };
-			return { ref: r, note: e.note, fields: Object.entries(e).filter(([k, v]) => !SKIP.has(k) && v != null && v !== "").map(([k, v]) => ({ label: humanize(k), disregarded: e.disregard?.[k], value: v instanceof Date ? v.toISOString().slice(0, 10) : v })) };
+			return { ref: r, note: e.note };
 		});
 		s.usedBy = Object.entries(usedFor[s.id] ?? {}).map(([id, labels]) => ({ ref: ref(id), labels }));
 	}
 
 	return { people, sources, families: [...families.values()], byInput, errors: [...new Set(errors)], ref,
-		peopleList: Object.values(people).sort((a, b) => yearOf(a.born) - yearOf(b.born)),
-		recordList: Object.values(sources).filter((s) => s.type === "public").sort((a, b) => (yearOf(a.recordDate) || 9999) - (yearOf(b.recordDate) || 9999) || a.title.localeCompare(b.title)) };
+		peopleList: Object.values(people).sort((a, b) => yearOf(a.born) - yearOf(b.born)) };
 }
 
 // Turns [@scan26082601 p. 12] in Markdown into a numbered link.

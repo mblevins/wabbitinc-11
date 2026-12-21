@@ -1,0 +1,308 @@
+# Possible facts from this scan, for review. Limited to Thomas Gamlin and Turrenne (Pursell) Gamlin.
+#
+# include:  no        left out of the GEDCOM (the default)
+#           yes       goes into the next temporary GEDCOM
+#           imported  already went into RootsMagic; never added again
+# Edit any value you like, or add entries of your own (give each a new id).
+#
+# This file is all that's needed to make the GEDCOM: genealogy/bin/facts-to-gedcom.mjs reads nothing else.
+#
+# source:     becomes the source in RootsMagic, with its "Ancestry Record" template: author, title, url (Publish Place),
+#             publisher, and published (Publish Date) if known
+# people:     everyone the entries are about who is already in RootsMagic, by any short name. rootsmagic_uid is their _UID in the export
+# person:     a name from people, or "new: Given /Surname/" for someone not in RootsMagic
+# type:       birth, baptism, death, burial, residence, event (needs a title), marriage (needs a spouse),
+#             name (another name for the person), parents (needs father and mother)
+# rootsmagic: how this compares with RootsMagic as of the last export (genealogy/staging/gedcoms/Gamlin-Foster.ged, 21 Dec 2026):
+#             new, same (including it only adds this scan as another citation), or differs, with what RootsMagic has
+#
+# That database is new and has only a little on Thomas and Turrenne. "The old database had" is
+# what an earlier RootsMagic tree said, for comparison.
+#
+# Quotes are copied from transcription.md, which was read from the pictures. Letters in [square brackets]
+# are missing at the edge of the photocopy and were filled in.
+
+scan: scan26082601
+source:
+  author: Gamlin-Foster family paper
+  title: Hand Written Notes Perrin History
+  url: https://scans.wabbitinc.com/scan26082601/index.html
+  publisher: Wabbitinc Archives
+  note: >
+    Handwritten family history, copied in part from the 1885 Perrin genealogy by Glover Perrin and
+    carried down to the twelfth generation. The writer of these notes isn't named.
+
+people:
+  thomas-gamlin-1849:
+    name: Thomas /Gamlin/
+    sex: M
+    rootsmagic_uid: 00ECDD5D73FDF111822A3E5790F31702758F
+  turrenne-pursell-1855:
+    name: Turrenne Lelia /Pursell/
+    sex: F
+    rootsmagic_uid: C6B15A9A8DFDF111822A3E5790F31702D4A1
+
+facts:
+
+  # ---------- Thomas ----------
+
+  - id: f01
+    include: no
+    person: thomas-gamlin-1849
+    type: birth
+    date: 21 JUL 1849
+    place: Big Lake, Quebec, Canada
+    page: 11
+    quote: "Thos was born July 21 1849. near Big Lake, Province of Quebec in Canada."
+    rootsmagic: "differs: RootsMagic has about 1850 in \"Canada French\", with no source. The old database had the same date, at Odanak, Quebec"
+    note: Says "near" Big Lake. The other Gamlin notes (scan26082602) say St. Francis, near Big Lake.
+
+  - id: f02
+    include: no
+    person: thomas-gamlin-1849
+    type: event
+    title: Moved to Vermont
+    date: ABT 1858
+    place: Vermont, USA
+    page: 11
+    quote: "He came to Vermont when 9 years of age"
+    rootsmagic: "new. The old database had an Arrival in 1857, from the 1910 and 1920 censuses"
+    note: The date is worked out from his age (9) and his birth in 1849, so it's only approximate.
+
+  - id: f03
+    include: yes
+    person: thomas-gamlin-1849
+    type: event
+    title: Came to California by train
+    date: 1869
+    place: Sacramento, California, USA
+    page: 11
+    quote: "In 1869 he cam[e] to California on the first throu[gh] Transcontenintal train to come over the newly completed road int[o] Sacramento, coming on to Hanfor[d] by stage coach."
+    rootsmagic: new
+
+  - id: f04
+    include: no
+    person: thomas-gamlin-1849
+    type: event
+    title: Helped build the first log cabin at General Grant Park
+    place: General Grant Grove, Tulare, California, USA
+    page: 11
+    quote: "He soon went o[n] to General Grant Park and help build the first building, a log cab[in] there."
+    rootsmagic: new
+    note: "No date. \"Soon\" after 1869. Lizzie McGee's article (scan26082701) dates the Gamlin cabin to 1872, built by Israel Gamlin. It may be the same cabin."
+
+  - id: f05
+    include: no
+    person: thomas-gamlin-1849
+    type: marriage
+    spouse: turrenne-pursell-1855
+    date: 23 DEC 1872
+    page: 9
+    quote: "While residing near Hanford she m[et] and married on Dec 23, 1872. Tho[s] Gamlin."
+    rootsmagic: "new (RootsMagic has them as a couple, with no marriage date)"
+    note: "No place is given for the marriage itself, only that she was living near Hanford. The other Gamlin notes (scan26082602) say 22 Dec 1872."
+
+  - id: f06
+    include: no
+    person: thomas-gamlin-1849
+    type: death
+    date: 9 APR 1933
+    place: Auburn, Placer, California, USA
+    page: 11
+    quote: "He died April 9, 1933 at Auburn."
+    rootsmagic: "differs: RootsMagic has 7 Apr 1933 in Placer County, with no source. The old database had the same, from Find a Grave and the California Death Index"
+
+  - id: f07
+    include: no
+    person: thomas-gamlin-1849
+    type: burial
+    place: Auburn Cemetery, Auburn, Placer, California, USA
+    page: 11
+    quote: "He and Turrenne are buried side by side in the Aubu[rn] Cemetary."
+    rootsmagic: "new. The old database had Auburn, Placer County"
+
+  # ---------- Turrenne ----------
+
+  - id: f08
+    include: yes
+    person: turrenne-pursell-1855
+    type: name
+    name: Turrenne Leila /Pursell/
+    page: 9
+    quote: "Turrenne Leila Pursell, secon[d] child of Rachel and James"
+    rootsmagic: "related: RootsMagic has Turrenne Lelia /Pursell/. The paper spells it Leila"
+    note: "The name as these notes spell it."
+
+  - id: f09
+    include: no
+    person: turrenne-pursell-1855
+    type: parents
+    father: "new: James /Pursell/"
+    mother: "new: Rachel Rice /Coshow/"
+    page: 8–9
+    quote: "Rachel Rice Coshow, Fifth child of Julia and Robert Coshow ... She wa[s] married [inserted: to James Pursell] ... Turrenne Leila Pursell, secon[d] child of Rachel and James"
+    rootsmagic: "new (RootsMagic has no parents for her)"
+    note: "Page 8 also gives the births, deaths and marriage of her parents."
+
+  - id: f10
+    include: no
+    person: turrenne-pursell-1855
+    type: birth
+    date: 22 NOV 1855
+    place: near Susanville and Honey Lake, Lassen, California, USA
+    page: 9
+    quote: "born near Susanville and Hone[y] Lake Nov 22, 1855."
+    rootsmagic: "differs: RootsMagic has 23 Nov 1855 at Paradise, Butte County, with no source. The old database had the same date, from the censuses"
+    note: "The place is \"near\" Susanville and Honey Lake. Lassen County isn't in the notes."
+
+  - id: f11
+    include: no
+    person: turrenne-pursell-1855
+    type: event
+    title: Trip to Iowa with her parents
+    place: Iowa, USA
+    page: 8–9
+    quote: "She made, wit[h] her parents, two trips to Iowa ... They lat[er] made two trips to Iowa, In 18[cut off] by ox team bringing back a drov[e] of cattle"
+    rootsmagic: "new"
+    note: "Her page (9) mentions the trips. The first is dated in her father's account on page 8, but the end of the year is cut off. It was before the second trip in 1866."
+    sort: 1859
+
+  - id: f12
+    include: no
+    person: turrenne-pursell-1855
+    type: event
+    title: Second trip to Iowa with her parents
+    date: FROM 1866 TO 1867
+    place: Iowa, USA
+    page: 8–9
+    quote: "and in 1866, again by horse drawn vehicles. ... He sold h[is] stock and returned by steam Via Cape [struck: Hoan] Horn, in 1867."
+    rootsmagic: "new"
+    note: "Her page (9) mentions the trips. The years are from her father's account on page 8."
+
+  - id: f13
+    include: no
+    person: turrenne-pursell-1855
+    type: residence
+    date: 1872
+    place: Hanford, Kings, California, USA
+    page: 9
+    quote: "While residing near Hanford she m[et] and married on Dec 23, 1872."
+    rootsmagic: "new"
+    note: "The notes say \"near\" Hanford. It was in Tulare County then. Kings County was formed in 1893."
+
+  - id: f14
+    include: no
+    person: turrenne-pursell-1855
+    type: death
+    date: 2 SEP 1922
+    page: 9
+    quote: "She Died Sept 2nd 1922"
+    rootsmagic: "differs: RootsMagic has 1 Sep 1922 at Applegate, Placer County, with no source"
+
+  - id: f15
+    include: no
+    person: turrenne-pursell-1855
+    type: burial
+    place: Auburn Cemetery, Auburn, Placer, California, USA
+    page: 11
+    quote: "He and Turrenne are buried side by side in the Aubu[rn] Cemetary."
+    rootsmagic: "new"
+
+  # ---------- Both: where the family lived ----------
+  # Each of these is for Thomas and Turrenne. For just one of them, change persons.
+
+  - id: f16
+    include: yes
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    date: FROM 1878 TO 1879
+    place: Oregon, USA
+    page: 10
+    quote: "Thomas and Turrenne with their four children [inserted: went] to Oregon in 187[8? last digit smudged] going by wagon and two mules. ... landin[g] at Portland. They staid a year ... In the fall of 1879 they returned to Hanford"
+    rootsmagic: "related: RootsMagic has your test fact for Thomas, \"Living\" in Oregon in 1878, from this same page. New for Turrenne"
+    note: "The last digit of 1878 is smudged, but it fits: 1877 was the dry year that made them go, and they stayed a year and came back in the fall of 1879. They landed at Portland, but the notes don't say they lived there."
+
+  - id: f17
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    date: 1879
+    place: Hanford, Kings, California, USA
+    page: 10
+    quote: In the fall of 1879 they returned to Hanford, all the way by wagon
+    rootsmagic: new
+
+  - id: f18
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    date: 1880
+    place: Selma, Fresno, California, USA
+    page: 10
+    quote: They moved to Selma in 1880
+    rootsmagic: "new. The old database had them at Lemoore, Tulare, in the 1880 census"
+    note: The 1880 census has them at Lemoore, Tulare County. Both can be true, if they moved later that year.
+
+  - id: f19
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    date: 1883
+    place: Waukena, Tulare, California, USA
+    page: 10
+    quote: "To Waukena in 1883."
+    rootsmagic: new
+
+  - id: f20
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    date: 1892
+    place: Dunlap, Fresno, California, USA
+    page: 10–11
+    quote: "To Du[n] lap in 1892."
+    rootsmagic: new
+    note: "The name is split across pages 10 and 11, with a letter lost at the edge. Page 12 has Dunlap in full, as where Israel met and married Mabel."
+
+  - id: f21
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    date: 1898
+    place: Orosi, Tulare, California, USA
+    page: 11
+    quote: To Orosi in 1898
+    rootsmagic: new
+
+  - id: f22
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    date: 1901
+    place: Petaluma, Sonoma, California, USA
+    page: 11
+    quote: "To Petaluma in 1901"
+    rootsmagic: new
+    note: "The 9 is written over an 8."
+
+  - id: f23
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    place: Stockton, San Joaquin, California, USA
+    sort: 1905
+    page: 11
+    quote: "To Stockton in 19[blank]"
+    rootsmagic: "new. The old database had them at Castoria (now French Camp), just south of Stockton, in the 1910 census"
+    note: "The year was left unfinished in the notes. Between 1901 and 1910, going by the order."
+
+  - id: f24
+    include: no
+    persons: [thomas-gamlin-1849, turrenne-pursell-1855]
+    type: residence
+    place: Auburn, Placer, California, USA
+    sort: 1915
+    page: 11
+    quote: "To Auburn in [blank]"
+    rootsmagic: "new. The old database had Thomas in Placer County (Township 3, then 13) in the 1920 and 1930 censuses"
+    note: No year in the notes. They were there by 1920, and both are buried there.

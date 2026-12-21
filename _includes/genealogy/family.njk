@@ -3,7 +3,7 @@
 <h2>Family</h2>
 <ul>
 	{%- if person.family.parents.length %}
-	<li>Parents: {{ personLinks(person.family.parents) }}</li>
+	<li>Parent{% if person.family.parents.length > 1 %}s{% endif %}: {{ personLinks(person.family.parents) }}</li>
 	{%- endif %}
 	{%- for m in person.family.marriages %}
 	{%- if m.spouse %}<li>Spouse: {{ personLink(m.spouse) }}</li>{% endif %}

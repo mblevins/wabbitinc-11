@@ -103,8 +103,6 @@ Pictures that were uploaded before you set it stay on cloudflare until they're d
 
 genealogy/staging isn't committed, so transcription.md is only on this computer. The facts files are committed, so your review marks are kept: commit them after you change any. To hold back part of a paper that's private rather than copyrighted, put `hide_transcription: true` or `hide_images: true` in the front matter of transcription.md. Hidden pictures aren't uploaded by *publish*, but any that went up earlier stay there until they're deleted.
 
-Scans up to scan26100301 were made with the older process, and keep their index.md, transcription.md and images.html in the content folder.
-
 ## Updating from RootsMagic
 
 - Export a GEDCOM from RootsMagic into genealogy/staging/gedcoms/

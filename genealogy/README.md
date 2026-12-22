@@ -17,7 +17,7 @@ How the genealogy part of wabbitinc.com is made. Run everything from the top of 
 
 ## How it fits together
 
-RootsMagic 12 is the master record: people, facts and citations are edited there, and the site is made from a GEDCOM exported from it. Nothing on the site goes back to RootsMagic by itself; facts from the family papers go in through an import file (see below).
+RootsMagic 12 is the master record: people, facts and citations are edited there, and the site is made from a GEDCOM exported from it. Nothing on the site goes back to RootsMagic by itself; facts from the family papers go in through an import file (see below). The genealogy-rootsmagic skill (in .claude/skills) takes Claude through both directions.
 
 The pages are in content/genealogy.
 
